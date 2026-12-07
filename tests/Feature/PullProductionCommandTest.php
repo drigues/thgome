@@ -51,13 +51,13 @@ it('creates a fresh backup on the server, copies backups and uploads, then resto
 
     Process::assertRan(fn (PendingProcess $process): bool => commandOf($process) === [
         'rsync', '-az',
-        'forge@example.test:/home/forge/example.test/shared/storage/app/private/backups/',
+        'forge@example.test:/home/forge/example.test/storage/app/private/backups/',
         Storage::disk('local')->path('production').'/',
     ]);
 
     Process::assertRan(fn (PendingProcess $process): bool => commandOf($process) === [
         'rsync', '-az',
-        'forge@example.test:/home/forge/example.test/shared/storage/app/public/',
+        'forge@example.test:/home/forge/example.test/storage/app/public/',
         storage_path('app/public').'/',
     ]);
 

@@ -39,8 +39,8 @@ class PullProduction extends Command
 
         $steps = [
             'Fresh backup on the server' => ['ssh', $ssh, "cd {$path}/current && {$php} artisan app:backup-database"],
-            'Copy the database backups' => ['rsync', '-az', "{$ssh}:{$path}/shared/storage/app/private/backups/", $disk->path(self::LOCAL_DIRECTORY).'/'],
-            'Copy the uploaded files' => ['rsync', '-az', "{$ssh}:{$path}/shared/storage/app/public/", storage_path('app/public').'/'],
+            'Copy the database backups' => ['rsync', '-az', "{$ssh}:{$path}/storage/app/private/backups/", $disk->path(self::LOCAL_DIRECTORY).'/'],
+            'Copy the uploaded files' => ['rsync', '-az', "{$ssh}:{$path}/storage/app/public/", storage_path('app/public').'/'],
         ];
 
         foreach ($steps as $label => $command) {
