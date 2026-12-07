@@ -22,3 +22,12 @@
 Homestead.json
 Homestead.yaml
 Thumbs.db
+
+# Segredos e dados: nunca no git (repositório público)
+.env.*
+!.env.example
+*.pem
+*.key
+*.sql
+*.sql.gz
+_PODE-DELETAR/
