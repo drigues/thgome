@@ -3,8 +3,10 @@
 namespace App\Models;
 
 use Database\Factories\ProjectFactory;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
@@ -37,7 +39,10 @@ class Project extends Model implements HasMedia
             ->doNotGenerateSlugsOnUpdate();
     }
 
-    public function category()
+    /**
+     * @return BelongsTo<Category, $this>
+     */
+    public function category(): BelongsTo
     {
         return $this->belongsTo(Category::class);
     }
@@ -64,17 +69,29 @@ class Project extends Model implements HasMedia
             ?: asset('images/placeholder.jpg');
     }
 
-    public function scopeActive($q)
+    /**
+     * @param  Builder<Project>  $q
+     * @return Builder<Project>
+     */
+    public function scopeActive(Builder $q): Builder
     {
         return $q->where('is_active', true);
     }
 
-    public function scopeFeatured($q)
+    /**
+     * @param  Builder<Project>  $q
+     * @return Builder<Project>
+     */
+    public function scopeFeatured(Builder $q): Builder
     {
         return $q->where('is_featured', true);
     }
 
-    public function scopeOrdered($q)
+    /**
+     * @param  Builder<Project>  $q
+     * @return Builder<Project>
+     */
+    public function scopeOrdered(Builder $q): Builder
     {
         return $q->orderBy('sort_order')->orderByDesc('year');
     }

@@ -2,7 +2,9 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Spatie\Sluggable\HasSlug;
 use Spatie\Sluggable\SlugOptions;
 
@@ -19,12 +21,19 @@ class Category extends Model
         return SlugOptions::create()->generateSlugsFrom('name')->saveSlugsTo('slug');
     }
 
-    public function projects()
+    /**
+     * @return HasMany<Project, $this>
+     */
+    public function projects(): HasMany
     {
         return $this->hasMany(Project::class);
     }
 
-    public function scopeActive($q)
+    /**
+     * @param  Builder<Category>  $q
+     * @return Builder<Category>
+     */
+    public function scopeActive(Builder $q): Builder
     {
         return $q->where('is_active', true)->orderBy('sort_order');
     }

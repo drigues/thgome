@@ -14,6 +14,9 @@ use Filament\Forms\Form;
 use Filament\Notifications\Notification;
 use Filament\Pages\Page;
 
+/**
+ * @property Form $form
+ */
 class Settings extends Page implements HasForms
 {
     use InteractsWithForms;
@@ -28,6 +31,7 @@ class Settings extends Page implements HasForms
 
     protected static ?int $navigationSort = 99;
 
+    /** @var array<string, mixed>|null */
     public ?array $data = [];
 
     public function mount(): void
@@ -76,7 +80,7 @@ class Settings extends Page implements HasForms
                         ->acceptedFileTypes(['application/pdf']),
                 ]),
                 Tabs\Tab::make('SEO')->schema([
-                    TextInput::make('seo_title_suffix')->label('Sufixo do Title'),
+                    TextInput::make('job_title')->label('Profissão (title e JSON-LD)')->placeholder('Product Designer'),
                     TextInput::make('google_analytics_id')->label('Google Analytics ID')->placeholder('G-XXXXXXXXXX'),
                 ]),
             ]),
