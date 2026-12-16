@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 
 class Testimonial extends Model
@@ -10,7 +11,11 @@ class Testimonial extends Model
 
     protected $casts = ['is_active' => 'boolean'];
 
-    public function scopeActive($q)
+    /**
+     * @param  Builder<Testimonial>  $q
+     * @return Builder<Testimonial>
+     */
+    public function scopeActive(Builder $q): Builder
     {
         return $q->where('is_active', true)->orderBy('sort_order');
     }

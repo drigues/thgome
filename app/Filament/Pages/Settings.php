@@ -14,6 +14,9 @@ use Filament\Forms\Form;
 use Filament\Notifications\Notification;
 use Filament\Pages\Page;
 
+/**
+ * @property Form $form
+ */
 class Settings extends Page implements HasForms
 {
     use InteractsWithForms;
@@ -28,6 +31,7 @@ class Settings extends Page implements HasForms
 
     protected static ?int $navigationSort = 99;
 
+    /** @var array<string, mixed>|null */
     public ?array $data = [];
 
     public function mount(): void

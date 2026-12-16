@@ -152,8 +152,8 @@ class ProjectResource extends Resource
                             ->collection('thumbnail')
                             ->image()
                             ->imageResizeMode('cover')
-                            ->imageResizeTargetWidth(1280)
-                            ->imageResizeTargetHeight(720)
+                            ->imageResizeTargetWidth('1280')
+                            ->imageResizeTargetHeight('720')
                             ->disk('public')
                             ->visibility('public')
                             ->maxSize(10240)
@@ -166,8 +166,8 @@ class ProjectResource extends Resource
                             ->collection('cover')
                             ->image()
                             ->imageResizeMode('cover')
-                            ->imageResizeTargetWidth(1200)
-                            ->imageResizeTargetHeight(800)
+                            ->imageResizeTargetWidth('1200')
+                            ->imageResizeTargetHeight('800')
                             ->disk('public')
                             ->visibility('public')
                             ->label('Imagem de Capa')
@@ -331,6 +331,9 @@ class ProjectResource extends Resource
         ];
     }
 
+    /**
+     * @return Builder<Project>
+     */
     public static function getEloquentQuery(): Builder
     {
         return parent::getEloquentQuery()
