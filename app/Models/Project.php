@@ -2,7 +2,9 @@
 
 namespace App\Models;
 
+use Database\Factories\ProjectFactory;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -13,10 +15,12 @@ use Spatie\Sluggable\SlugOptions;
 
 class Project extends Model implements HasMedia
 {
-    use HasSlug, InteractsWithMedia, SoftDeletes;
+    /** @use HasFactory<ProjectFactory> */
+    use HasFactory, HasSlug, InteractsWithMedia, SoftDeletes;
 
     protected $fillable = [
         'title', 'slug', 'excerpt', 'description', 'description_two', 'image_block_layout', 'client', 'url',
+        'app_store_url', 'google_play_url',
         'year', 'category_id', 'is_featured', 'is_active',
         'sort_order', 'meta_title', 'meta_description', 'video_embeds',
     ];

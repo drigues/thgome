@@ -89,6 +89,23 @@ class ProjectResource extends Resource
                             ->maxValue(date('Y') + 1),
                     ]),
 
+                    Grid::make(2)->schema([
+                        TextInput::make('app_store_url')
+                            ->label('Link da App Store')
+                            ->url()
+                            ->maxLength(255)
+                            ->regex('/^https:\/\/apps\.apple\.com\//')
+                            ->placeholder('https://apps.apple.com/...')
+                            ->helperText('Opcional. Mostra a badge «Download on the App Store».'),
+                        TextInput::make('google_play_url')
+                            ->label('Link do Google Play')
+                            ->url()
+                            ->maxLength(255)
+                            ->regex('/^https:\/\/play\.google\.com\//')
+                            ->placeholder('https://play.google.com/store/apps/details?id=...')
+                            ->helperText('Opcional. Mostra a badge «Get it on Google Play».'),
+                    ]),
+
                     Select::make('category_id')
                         ->label('Categoria')
                         ->relationship('category', 'name')
