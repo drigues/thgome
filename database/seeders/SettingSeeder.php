@@ -35,7 +35,7 @@ class SettingSeeder extends Seeder
             'about_text' => '<p>I\'m Thiago Rodrigues — a Product Designer with 10+ years of experience turning complex challenges into clear, purposeful digital products.</p><p>I\'ve led end-to-end design for enterprise SaaS, fintech, and healthcare platforms — shipping products used by thousands. My approach blends systems thinking with hands-on prototyping and a deep understanding of front-end engineering.</p><p>Currently based in Portugal, working remotely across time zones.</p>',
 
             // SEO
-            'seo_title_suffix' => '— Thiago Rodrigues · Product Designer',
+            'job_title' => 'Product Designer',
             'google_analytics_id' => '',
         ];
 

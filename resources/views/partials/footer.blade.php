@@ -24,9 +24,17 @@
                 </a>
                 @endif
             </div>
-            <p class="text-[var(--color-text-muted)] text-xs">
-                © {{ date('Y') }} Thiago Rodrigues
-            </p>
+            <ul class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[var(--color-text-muted)] text-xs">
+                <li>© {{ date('Y') }} Thiago Rodrigues</li>
+                <li>
+                    <a href="{{ route('privacy') }}" class="hover:text-[var(--color-accent)] transition-colors">Privacy</a>
+                </li>
+                @if(\App\Support\Analytics::isEnabled())
+                <li hidden>
+                    <button type="button" data-consent-open class="hover:text-[var(--color-accent)] transition-colors">Cookie settings</button>
+                </li>
+                @endif
+            </ul>
         </div>
     </div>
 </footer>

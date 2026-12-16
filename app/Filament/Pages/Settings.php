@@ -76,7 +76,7 @@ class Settings extends Page implements HasForms
                         ->acceptedFileTypes(['application/pdf']),
                 ]),
                 Tabs\Tab::make('SEO')->schema([
-                    TextInput::make('seo_title_suffix')->label('Sufixo do Title'),
+                    TextInput::make('job_title')->label('Profissão (title e JSON-LD)')->placeholder('Product Designer'),
                     TextInput::make('google_analytics_id')->label('Google Analytics ID')->placeholder('G-XXXXXXXXXX'),
                 ]),
             ]),

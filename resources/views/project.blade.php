@@ -1,4 +1,4 @@
-<x-app-layout>
+<x-app-layout :metaTitle="$project->title" :metaDescription="$project->meta_description ?: $project->excerpt" :schemaOrg="$schemaOrg">
 
 {{-- HERO --}}
 <section class="pt-24 md:pt-32 pb-6 md:pb-12 relative overflow-hidden">

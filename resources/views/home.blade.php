@@ -1,4 +1,4 @@
-<x-app-layout>
+<x-app-layout :schemaOrg="$schemaOrg">
 
 {{-- HERO --}}
 <section class="relative min-h-screen flex flex-col justify-end pb-24 overflow-hidden">
