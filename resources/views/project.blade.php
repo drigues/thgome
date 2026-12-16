@@ -38,6 +38,12 @@
                 </a>
             </div>
             @endif
+            @if($project->app_store_url || $project->google_play_url)
+            <div>
+                <p class="text-[var(--color-text-muted)] text-xs uppercase tracking-widest mb-2">Get the app</p>
+                <x-store-badges :app-store-url="$project->app_store_url" :google-play-url="$project->google_play_url" />
+            </div>
+            @endif
         </div>
     </div>
 </section>
