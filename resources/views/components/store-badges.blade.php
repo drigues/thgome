@@ -1,7 +1,7 @@
-@props(['appStoreUrl' => null, 'googlePlayUrl' => null])
+@props(['appStoreUrl' => null, 'googlePlayUrl' => null, 'label' => null])
 
 @php
-    $badges = array_filter([
+    $badges = array_values(array_filter([
         $appStoreUrl ? [
             'url' => $appStoreUrl,
             'label' => 'Download on the App Store',
@@ -16,20 +16,23 @@
             'store' => 'Google Play',
             'icon' => 'M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z',
         ] : null,
-    ]);
+    ]));
 @endphp
 
 @if(count($badges))
-<div {{ $attributes->merge(['class' => 'flex flex-wrap gap-3']) }}>
+<div {{ $attributes->merge(['class' => 'flex flex-wrap items-center gap-x-4 gap-y-2']) }}>
+    @if($label)
+    <span class="w-full md:w-auto text-[var(--color-text-muted)] text-xs uppercase tracking-widest">{{ $label }}</span>
+    @endif
     @foreach($badges as $badge)
     <a href="{{ $badge['url'] }}" target="_blank" rel="noopener noreferrer"
-       class="inline-flex items-center gap-2.5 rounded-xl border border-[var(--color-border)] px-3.5 py-2 hover:border-[var(--color-accent)] transition-colors">
+       class="inline-flex items-center gap-2.5 rounded-xl bg-white text-black px-3.5 py-2 shadow-sm ring-1 ring-black/5 hover:opacity-85 transition-opacity">
         <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="{{ $badge['icon'] }}"/>
         </svg>
         <span class="sr-only">{{ $badge['label'] }}</span>
         <span class="flex flex-col leading-none" aria-hidden="true">
-            <span class="text-[10px] text-[var(--color-text-muted)]">{{ $badge['top'] }}</span>
+            <span class="text-[10px] text-black/60">{{ $badge['top'] }}</span>
             <span class="font-medium text-sm mt-0.5">{{ $badge['store'] }}</span>
         </span>
     </a>
