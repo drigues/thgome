@@ -1,14 +1,26 @@
+@props([
+    'metaTitle' => null,
+    'metaDescription' => null,
+    'metaImage' => null,
+    'ogType' => 'website',
+    'schemaOrg' => null,
+])
+@php
+    $documentTitle = \App\Support\PageTitle::for($metaTitle);
+    $documentDescription = $metaDescription ?: \App\Models\Setting::get('site_description', '');
+    $analyticsId = \App\Support\Analytics::measurementId();
+@endphp
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ $metaTitle ?? '' }} {{ isset($metaTitle) && $metaTitle ? '—' : '' }} {{ \App\Models\Setting::get('site_name', 'Thiago Rodrigues') }} {{ \App\Models\Setting::get('seo_title_suffix', '· Product Engineer') }}</title>
-    <meta name="description" content="{{ $metaDescription ?? \App\Models\Setting::get('site_description', '') }}">
-    <meta property="og:title" content="{{ $metaTitle ?? \App\Models\Setting::get('site_name') }}">
-    <meta property="og:description" content="{{ $metaDescription ?? \App\Models\Setting::get('site_description') }}">
-    @isset($metaImage)<meta property="og:image" content="{{ $metaImage }}">@endisset
-    <meta property="og:type" content="{{ $ogType ?? 'website' }}">
+    <title>{{ $documentTitle }}</title>
+    <meta name="description" content="{{ $documentDescription }}">
+    <meta property="og:title" content="{{ $documentTitle }}">
+    <meta property="og:description" content="{{ $documentDescription }}">
+    @if($metaImage)<meta property="og:image" content="{{ $metaImage }}">@endif
+    <meta property="og:type" content="{{ $ogType }}">
     <link rel="canonical" href="{{ url()->current() }}">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -19,17 +31,18 @@
             if (theme === 'light') document.documentElement.classList.add('light');
         })();
     </script>
+    @if($analyticsId)
+    <meta name="ga-measurement-id" content="{{ $analyticsId }}">
+    @if(\App\Support\Analytics::hasConsent(request()))
+    <script async src="https://www.googletagmanager.com/gtag/js?id={{ $analyticsId }}"></script>
+    @endif
+    @endif
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @stack('head')
 
-    @if(\App\Models\Setting::get('google_analytics_id'))
-    <script async src="https://www.googletagmanager.com/gtag/js?id={{ \App\Models\Setting::get('google_analytics_id') }}"></script>
-    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','{{ \App\Models\Setting::get('google_analytics_id') }}');</script>
+    @if($schemaOrg)
+    <script type="application/ld+json">@json($schemaOrg)</script>
     @endif
-
-    @isset($schemaOrg)
-    <script type="application/ld+json">{!! json_encode($schemaOrg) !!}</script>
-    @endisset
 </head>
 <body class="bg-[var(--color-bg)] text-[var(--color-text)] antialiased">
     @include('partials.nav')
@@ -37,6 +50,7 @@
         {{ $slot }}
     </main>
     @include('partials.footer')
+    @includeWhen($analyticsId, 'partials.cookie-banner')
     @stack('scripts')
 </body>
 </html>

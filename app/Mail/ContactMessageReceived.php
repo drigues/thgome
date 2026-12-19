@@ -10,6 +10,9 @@ class ContactMessageReceived extends Mailable
 {
     use Queueable, SerializesModels;
 
+    /**
+     * @param  array{name: string, email: string, subject?: string|null, message: string}  $data
+     */
     public function __construct(public array $data) {}
 
     public function build(): static

@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Spatie\Sluggable\HasSlug;
 use Spatie\Sluggable\SlugOptions;
@@ -19,7 +20,11 @@ class Service extends Model
         return SlugOptions::create()->generateSlugsFrom('title')->saveSlugsTo('slug');
     }
 
-    public function scopeActive($q)
+    /**
+     * @param  Builder<Service>  $q
+     * @return Builder<Service>
+     */
+    public function scopeActive(Builder $q): Builder
     {
         return $q->where('is_active', true)->orderBy('sort_order');
     }

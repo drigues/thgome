@@ -32,7 +32,7 @@ class SiteMedia extends Model implements HasMedia
         return $record?->getFirstMediaUrl($collection) ?: null;
     }
 
-    public static function findOrCreate(string $key, string $label = ''): static
+    public static function findOrCreate(string $key, string $label = ''): self
     {
         return static::firstOrCreate(['key' => $key], ['label' => $label]);
     }

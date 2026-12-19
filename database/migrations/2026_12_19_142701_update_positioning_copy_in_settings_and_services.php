@@ -28,6 +28,10 @@ return new class extends Migration
             'new' => '— Product Engineer',
             'old' => '— Thiago Rodrigues · Product Designer',
         ],
+        'job_title' => [
+            'new' => 'Product Engineer',
+            'old' => null,
+        ],
         'site_tagline' => [
             'new' => 'Product Engineer · Design + Code',
             'old' => 'Product Designer · 10+ years',

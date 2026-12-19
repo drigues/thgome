@@ -37,6 +37,7 @@ class SettingSeeder extends Seeder
 
             // SEO
             'seo_title_suffix' => '— Product Engineer',
+            'job_title' => 'Product Engineer',
             'google_analytics_id' => '',
         ];
 
