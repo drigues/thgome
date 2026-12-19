@@ -2,6 +2,7 @@ import Alpine from 'alpinejs';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Splitting from 'splitting';
+import { initHeroDots } from './hero-dots';
 
 gsap.registerPlugin(ScrollTrigger);
 window.Alpine = Alpine;
@@ -10,6 +11,8 @@ window.ScrollTrigger = ScrollTrigger;
 window.Splitting = Splitting;
 
 document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('[data-hero-dots]').forEach(canvas => initHeroDots(canvas));
+
     gsap.utils.toArray('[data-animate]').forEach(el => {
         gsap.fromTo(el,
             { y: 40, opacity: 0 },

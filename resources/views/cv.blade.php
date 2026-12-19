@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Thiago Rodrigues — Product Designer CV</title>
+    <title>Thiago Rodrigues — Product Engineer CV</title>
     <meta name="robots" content="noindex, nofollow">
     @vite(['resources/css/app.css'])
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -19,9 +19,10 @@
             padding: 2rem 2rem;
         }
 
-        .cv-header { margin-bottom: 1.2rem; /*border-bottom: 2px solid var(--color-accent, #111); padding-bottom: 1.5rem; */ } 
-        .cv-name { font-family: 'Syne', sans-serif; display:inline-flex; padding-right:.5rem; font-size: 2.5rem; font-weight: 800; line-height: 1; margin: 0 0 0.5rem; }
-        .cv-role { font-family: 'Syne', sans-serif; font-size: 1rem; display:inline-flex; font-weight: 600; color: var(--color-accent, #111); text-transform: uppercase; letter-spacing: 0.1em; margin: 0 0 0.75rem; }
+        .cv-header { margin-bottom: 1.2rem; }
+        .cv-identity { display: flex; align-items: center; gap: 0.9rem; margin-bottom: 0.75rem; }
+        .cv-name { font-family: 'Syne', sans-serif; font-size: 2.5rem; font-weight: 800; line-height: 1; margin: 0; }
+        .cv-role { font-family: 'Syne', sans-serif; display: flex; flex-direction: column; gap: 0.15em; font-size: 0.8rem; font-weight: 600; line-height: 1.1; color: var(--color-accent, #111); text-transform: uppercase; letter-spacing: 0.1em; margin: 0; padding-left: 0.9rem; border-left: 1px solid currentColor; }
         .cv-contacts { display: flex; flex-wrap: wrap; gap: 1rem; font-size: 0.8rem; color: var(--color-text-muted, #555); }
         .cv-contacts a { color: inherit; text-decoration:underline; }
 
@@ -40,7 +41,7 @@
 
         .cv-profile { font-size: 0.85rem; line-height: 1.7; color: var(--color-text-muted, #111); }
 
-        .cv-skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+        .cv-skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
         .cv-skill-block { font-size: 0.78rem; line-height: 1.6; }
         .cv-skill-label { font-weight: 600; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-text-muted, #111); margin-bottom: 0.2rem; }
 
@@ -72,12 +73,14 @@
             cursor: pointer; letter-spacing: 0.05em;
         }
 
-        /* PRINT STYLES — A4 2 pages max */
+        /* PRINT STYLES — A4, one page */
         @media print {
             @page {
                 size: A4;
-                margin: 14mm 16mm;
+                margin: 11mm 14mm;
             }
+
+            html { background: white !important; }
 
             body {
                 background: white !important;
@@ -91,22 +94,30 @@
 
             .cv-print-btn { display: none !important; }
 
+            .cv-identity { gap: 8pt; margin-bottom: 7pt; }
             .cv-name { font-size: 22pt; }
-            .cv-role { font-size: 8pt; }
+            .cv-role { font-size: 7pt; padding-left: 8pt; }
             .cv-contacts { font-size: 7.5pt; gap: 0.6rem; }
-            .cv-section-title { font-size: 6pt; }
-            .cv-profile { font-size: 8pt; line-height: 1.5; }
+            .cv-section-title { font-size: 6pt; margin-top: 7pt; padding: 3pt 0 5pt; }
+            .cv-profile { font-size: 8pt; line-height: 1.45; }
+            .cv-job-header { margin-bottom: 1pt; }
             .cv-job-title { font-size: 8.5pt; }
-            .cv-job-company { font-size: 7.5pt; }
+            .cv-job-dates { font-size: 7.5pt; }
+            .cv-job-company { font-size: 7.5pt; margin-bottom: 2pt; }
             .cv-job ul li { font-size: 7.5pt; line-height: 1.45; margin-bottom: 1pt; }
-            .cv-edu-degree { font-size: 8pt; }
-            .cv-edu-school { font-size: 7.5pt; }
-            .cv-skill-block { font-size: 7.5pt; line-height: 1.5; }
-            .cv-skill-label { font-size: 6.5pt; }
+            .cv-edu-item { margin-bottom: 3pt; }
+            .cv-edu-degree { font-size: 7.5pt; }
+            .cv-edu-school, .cv-edu-year { font-size: 7pt; }
+            .cv-lang-item { font-size: 7.5pt; margin-bottom: 2pt; }
+            .cv-lang-level { font-size: 7pt; }
+            .cv-skills-grid { gap: 10pt; }
+            .cv-skill-block { font-size: 7pt; line-height: 1.45; }
+            .cv-skill-label { font-size: 6pt; margin-bottom: 1pt; }
 
-            .cv-header { padding-bottom: 8pt; margin-bottom: 10pt; }
-            .cv-section { margin-bottom: 10pt; }
-            .cv-job { margin-bottom: 8pt; }
+            .cv-header { padding-bottom: 0; margin-bottom: 6pt; }
+            .cv-section { margin-bottom: 6pt; }
+            .cv-job { margin-bottom: 7pt; }
+            .cv-job:last-child { margin-bottom: 0; }
 
             /* Force page break before education if needed */
             .cv-section.education { page-break-before: auto; }
@@ -122,8 +133,10 @@
 
 {{-- HEADER --}}
 <header class="cv-header">
-    <h1 class="cv-name">Thiago Rodrigues</h1>
-    <p class="cv-role">Product Builder</p>
+    <div class="cv-identity">
+        <h1 class="cv-name">Thiago Rodrigues</h1>
+        <p class="cv-role"><span>Product Engineer</span><span>Software Designer</span></p>
+    </div>
     <div class="cv-contacts">
         <a href="mailto:thgo.me@outlook.com">thgo.me@outlook.com</a>
         <span>+351 939 341 853</span>
@@ -135,7 +148,7 @@
 {{-- PROFILE --}}
 <section class="cv-section">
     <h2 class="cv-section-title">Profile</h2>
-    <p class="cv-profile">With 10+ years of experience delivering end-to-end digital products for enterprise corporations and growth-stage startups across Healthcare, Renewable Energy, EdTech, and Finance. I work across the full design process — from discovery and research through to high-fidelity interfaces and post-launch iteration — always grounded in user insights and connected to measurable business outcomes. My background combines strategic UX thinking with hands-on technical fluency, having worked across markets in the USA, UK, Portugal, Ireland, Chile, and Brazil.</p>
+    <p class="cv-profile">Product Engineer with 10+ years of experience in product and software design. I've led end-to-end design for enterprise SaaS, fintech and healthcare platforms. From there, my work grew into engineering: research, interface, front end, back end, testing and QA, deploy and SEO. Worked with teams in the USA, UK, Portugal, Ireland, Chile and Brazil.</p>
 </section>
 
 {{-- SKILLS --}}
@@ -143,20 +156,16 @@
     <h2 class="cv-section-title">Skills & Expertise</h2>
     <div class="cv-skills-grid">
         <div class="cv-skill-block">
-            <div class="cv-skill-label">10+ years</div>
-            Product Design (web & mobile), UI Design, Interaction Design, Usability & Accessibility (WCAG 2.2), Design Systems, Information Architecture, Front-end Development, Branding
+            <div class="cv-skill-label">Design Core · 10+ yrs</div>
+            Product Design, UX Research, Interaction Design, Visual Design, Design Systems, Information Architecture, Accessibility (WCAG), Responsive & Adaptive Design
         </div>
         <div class="cv-skill-block">
-            <div class="cv-skill-label">5+ years</div>
-            Figma, Lean Startup, Agile & Scrum, Design Thinking, User Research, Journey Mapping, Usability Testing (Maze, TryMyUI), Heuristic Evaluation, OKRs & KPIs, AI-assisted workflows
+            <div class="cv-skill-label">Craft & Workflow · 8+ yrs</div>
+            Figma & FigJam, Rapid prototyping, User Testing & Analytics, Design Tokens & Theming, Storybook, Agile / Scrum / Kanban, Stakeholder Management, Cross-functional Leadership
         </div>
-        <div class="cv-skill-block" style="margin-top:0.5rem">
-            <div class="cv-skill-label">Technical</div>
-            Full-Stack Dev (PHP Laravel, Ruby on Rails, Python, JS), Git, Hotjar, LogRocket, Data Analysis, Business Intelligence
-        </div>
-        <div class="cv-skill-block" style="margin-top:0.5rem">
-            <div class="cv-skill-label">AI Tools</div>
-            Claude Code, Codex, Figma Make, Cursor, Base44, Lovable, Gemini
+        <div class="cv-skill-block">
+            <div class="cv-skill-label">Build & Ship · In production</div>
+            Laravel / PHP, Filament / Livewire, Tailwind CSS, JavaScript / TypeScript, React / Next.js, Native iOS & Android, MySQL / PostgreSQL, Forge / Hetzner / CI, AI-native workflows (Claude, Codex)
         </div>
     </div>
 </section>
@@ -167,13 +176,23 @@
 
     <div class="cv-job">
         <div class="cv-job-header">
-            <span class="cv-job-title">Full Stack Developer & Product Builder</span>
-            <span class="cv-job-dates">Ago 2025 – Present</span>
+            <span class="cv-job-title">Software Designer / Product Engineer & Consultant</span>
+            <span class="cv-job-dates">Aug 2025 – Present</span>
         </div>
         <div class="cv-job-company">Thr33 Labs · Portugal</div>
         <ul>
-            <li>Founded and led product strategy, design, and development across digital products for portuguese market — operating as a solo end-to-end practitioner across UX, frontend, backend, and SEO.</li>
-            <li>Currently shipping a multi-tenant platform from zero to production in PHP Laravel 12, Filament, and Tailwind CSS — covering role-based permissions, structured SEO architecture, and a modular content pipeline.</li>
+            <li>Leading product strategy, design, and development across digital products for the Portuguese market — operating as an end-to-end practitioner across CX/UX, usability and accessibility principles, front end, back end, and ops.</li>
+        </ul>
+    </div>
+
+    <div class="cv-job">
+        <div class="cv-job-header">
+            <span class="cv-job-title">Product Designer</span>
+            <span class="cv-job-dates">Aug 2026 – Dec 2026</span>
+        </div>
+        <div class="cv-job-company">Mindera · Portugal (Contract)</div>
+        <ul>
+            <li>Leading UX/UI projects as a Product Designer with Figma AI and FE agents across different industries.</li>
         </ul>
     </div>
 
@@ -184,9 +203,8 @@
         </div>
         <div class="cv-job-company">McKesson via Randstad Digital · Texas, USA remote</div>
         <ul>
-            <li>Led end-to-end design across discovery, definition, and delivery for an enterprise healthcare distribution platform used by tens of thousands of professionals</li>
-            <li>Conducted user interviews, facilitated cross-functional workshops, and mapped complex workflows to identify friction points and growth opportunities</li>
-            <li>Designed high-fidelity interfaces within a large-scale Design System across multiple product squads, introducing design review rituals and aligning decisions with measurable OKRs</li>
+            <li>Led end-to-end design across discovery, definition, and delivery for an enterprise healthcare distribution platform; conducted user interviews, facilitated cross-functional workshops, and mapped complex workflows to identify friction points and growth opportunities</li>
+            <li>Designed high-fidelity interfaces within a large-scale Design System with usability and accessibility principles across multiple product squads, introducing design review rituals and aligning decisions with measurable OKRs</li>
         </ul>
     </div>
 
@@ -198,7 +216,7 @@
         <div class="cv-job-company">BladeInsight · Lisbon, Portugal</div>
         <ul>
             <li>Established UX practices and design maturity from zero for a renewable energy startup building Web Inspection and Robotics Control platforms</li>
-            <li>Initiated the product Design System with dynamic, reusable Figma components; conducted user interviews and usability tests across technical and non-technical profiles</li>
+            <li>Initiated the product Design System with dynamic, reusable Figma components; conducted user interviews and usability tests, applying accessibility principles, across technical and non-technical profiles</li>
         </ul>
     </div>
 
@@ -210,20 +228,31 @@
         <div class="cv-job-company">MindTools via DevSquad · Edinburgh, UK remote</div>
         <ul>
             <li>Shaped B2B and B2C product experiences for a learning platform with 2M+ professionals, contributing to measurable improvements in engagement and feature adoption</li>
-            <li>Built Design System components in Figma, ran discovery workshops, and conducted ongoing user research including moderated usability tests and behavioural analysis</li>
+            <li>Built Design System components in Figma with usability and accessibility principles, ran discovery workshops, and conducted ongoing user research including moderated usability tests and behavioural analysis</li>
         </ul>
     </div>
 
-    <!-- div class="cv-job">
+    <div class="cv-job">
+        <div class="cv-job-header">
+            <span class="cv-job-title">Service Designer</span>
+            <span class="cv-job-dates">Mar 2019 – Mar 2021</span>
+        </div>
+        <div class="cv-job-company">Montepascual · Ceará, Brazil</div>
+        <ul>
+            <li>Managing teams, projects, and events under SDG Actions, Customer Experience, Branding, Marketing, and Sales Strategy.</li>
+        </ul>
+    </div>
+
+    <div class="cv-job">
         <div class="cv-job-header">
             <span class="cv-job-title">UX/UI Designer</span>
             <span class="cv-job-dates">Dec 2015 – Mar 2019</span>
         </div>
         <div class="cv-job-company">Progress Systems · Dublin, Ireland</div>
         <ul>
-            <li>Designed financial websites, online banking, and mobile banking experiences end-to-end; delivered 200+ CSS components, a full UI Design System, and measurable CTR improvements</li>
+            <li>Designed financial websites, online banking, and mobile banking experiences end-to-end with usability and accessibility principles; delivered 200+ CSS components, a full UI Design System, and measurable CTR improvements</li>
         </ul>
-    </div -->
+    </div>
 
     
 </section>
@@ -236,7 +265,7 @@
             <div class="cv-edu-item">
                 <div>
                     <div class="cv-edu-degree">Industrial Automation & Robotics</div>
-                    <div class="cv-edu-school">Cenfim · Caldas da Rainha, Portugal</div>
+                    <div class="cv-edu-school">CENFIM · Caldas da Rainha, Portugal</div>
                 </div>
                 <span class="cv-edu-year">2026–2028</span>
             </div>

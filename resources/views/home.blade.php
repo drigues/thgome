@@ -1,19 +1,21 @@
 <x-app-layout>
 
 {{-- HERO --}}
-<section class="relative min-h-screen flex flex-col justify-end pb-24 overflow-hidden">
-    <div class="container mx-auto px-6 relative z-10 pt-20">
+<section class="relative min-h-screen flex flex-col justify-center pb-16 overflow-hidden" data-hero>
+    <canvas class="hero-dots absolute inset-0 w-full h-full pointer-events-none" data-hero-dots aria-hidden="true"></canvas>
+    <div class="container mx-auto px-6 relative z-10 pt-28 flex flex-col items-center text-center">
         <!--p class="font-mono tracking-[0.25em] uppercase mb-8 opacity-0"
            style="color: var(--color-neon); background: #111; display: inline-block; padding: 4px 10px; border-radius: 4px; font-size: 0.7rem;"
            data-hero-tag>
         </p -->
-        <h1 class="font-heading font-extrabold leading-none mb-8 mt-0 text-[clamp(2.8rem,8vw,140px)]" data-split>
-            {!! nl2br(e(\App\Models\Setting::get('hero_title', "Product\nDesigner."))) !!}
+        <h1 class="page-title mb-10 mt-0" data-split>
+            <span class="block">{{ \App\Models\Setting::get('hero_title', 'Product Engineer.') }}</span>
+            <span class="block">{{ \App\Models\Setting::get('hero_secondary_title', 'Software Designer.') }}</span>
         </h1>
         <p class="text-[var(--color-text-muted)] text-xl mb-12 opacity-0" data-hero-sub>
-            {{ \App\Models\Setting::get('hero_subtitle', 'Turning complex challenges into clear, purposeful digital products.') }}
+            {{ \App\Models\Setting::get('hero_subtitle', 'I design, build and ship digital products, from the first sketch to live.') }}
         </p>
-        <div class="flex flex-wrap items-center gap-4 mb-16 opacity-0" data-hero-cta>
+        <div class="flex flex-wrap items-center justify-center gap-4 mb-16 opacity-0" data-hero-cta>
             <a href="{{ route('projects') }}"
                class="bg-[var(--color-accent)] text-[var(--color-bg)] font-semibold px-8 py-4 rounded-full hover:bg-[var(--color-accent-dark)] transition-colors">
                 View Work
@@ -23,17 +25,17 @@
                 Get in touch
             </a>
         </div>
-        <div class="flex flex-wrap gap-6 text-[var(--color-text-muted)] text-xs font-mono opacity-0" data-hero-tag>
-            <span>10+ yrs experience</span>
+        <div class="flex flex-wrap justify-center gap-6 text-[var(--color-text-muted)] text-xs font-mono opacity-0" data-hero-tag>
+            <span>10+ yrs experience in product</span>
             <span class="text-[var(--color-border)]">/</span>
-            <span>5 industries</span>
+            <span>5+ industries</span>
             <span class="text-[var(--color-border)]">/</span>
             <span>UK, USA, PT, BR projects</span>
         </div>
     </div>
     <div class="absolute right-0 top-1/3 w-[50vw] h-[50vw] rounded-full bg-[var(--color-accent)]/4 blur-[100px] pointer-events-none"></div>
-    <div class="absolute -right-4 top-1/2 -translate-y-1/2 -rotate-90 text-[10px] tracking-[0.4em] text-[var(--color-text-muted)] opacity-20 whitespace-nowrap hidden lg:block select-none">
-        THIAGO RODRIGUES — PRODUCT DESIGNER
+    <div class="absolute right-6 top-1/2 -translate-y-1/2 rotate-180 [writing-mode:vertical-rl] text-[10px] tracking-[0.4em] text-[var(--color-text-muted)] opacity-20 whitespace-nowrap hidden lg:block select-none">
+        THIAGO RODRIGUES — PRODUCT ENGINEER
     </div>
 </section>
 
@@ -124,8 +126,7 @@
                data-animate>
 
                 {{-- Number --}}
-                <span class="font-mono text-[10px] shrink-0 hidden sm:block"
-                      style="color: var(--color-neon); background: #111; padding: 2px 6px; border-radius: 3px;">
+                <span class="font-mono text-sm font-medium tabular-nums tracking-wider shrink-0 hidden sm:block w-10 text-[var(--color-text)] group-hover:text-[var(--color-accent)] transition-colors duration-300">
                     {{ str_pad($i + 1, 2, '0', STR_PAD_LEFT) }}
                 </span>
 
@@ -163,26 +164,21 @@
     </div>
 </section>
 
-{{-- MARQUEE --}}
-<div class="border-y border-[var(--color-border)] py-4 overflow-hidden">
-    <div class="flex whitespace-nowrap">
-        <div class="marquee-inner flex items-center gap-12 pr-12 shrink-0">
-            @php
-            $items = $categories->count()
-                ? $categories->pluck('name')->toArray()
-                : ['Product Design','UX Research','Design Systems','Enterprise UX','0→1 Products','Fintech','AI-augmented Workflows','Interaction Design','Product Design','UX Research','Design Systems','Enterprise UX','0→1 Products','Fintech','AI-augmented Workflows','Interaction Design'];
-            @endphp
-            @foreach(array_merge($items,$items,$items,$items) as $item)
-            <span class="text-[var(--color-text-muted)] text-xs font-medium tracking-widest uppercase whitespace-nowrap">{{ $item }}</span>
-            <span style="color: var(--color-neon); padding: 1px 3px; border-radius: 2px; font-size: 0.6rem;">✦</span>
+{{-- MARQUEE: duas listas iguais em loop CSS; a velocidade e o sentido seguem o scroll --}}
+@php
+    $marqueeItems = ['Product Engineering', 'Software Designer', '0→1 Products', 'Product Design', 'Laravel', 'Design Systems', 'UX Research', 'AI-native Workflows', 'App Store & Google Play'];
+@endphp
+<div class="border-y border-[var(--color-border)] py-4 overflow-hidden" data-marquee>
+    <div class="marquee-track flex w-max">
+        @foreach([false, true] as $isCopy)
+        <ul class="flex shrink-0 items-center" @if($isCopy) aria-hidden="true" @endif>
+            @foreach(array_merge($marqueeItems, $marqueeItems) as $item)
+            <li class="flex items-center text-[var(--color-text-muted)] text-xs font-medium tracking-widest uppercase whitespace-nowrap">
+                {{ $item }}<span class="px-6 text-[0.6rem] text-[var(--color-neon)]" aria-hidden="true">✦</span>
+            </li>
             @endforeach
-        </div>
-        <div class="marquee-inner flex items-center gap-12 pr-12 shrink-0" aria-hidden="true">
-            @foreach(array_merge($items,$items,$items,$items) as $item)
-            <span class="text-[var(--color-text-muted)] text-xs font-medium tracking-widest uppercase whitespace-nowrap">{{ $item }}</span>
-            <span style="color: var(--color-neon); padding: 1px 3px; border-radius: 2px; font-size: 0.6rem;">✦</span>
-            @endforeach
-        </div>
+        </ul>
+        @endforeach
     </div>
 </div>
 
@@ -198,11 +194,11 @@
                 <h2 class="font-heading font-bold text-4xl md:text-5xl mb-8 leading-none" data-animate>
                     {!! \App\Models\Setting::get('about_title', 'Designer. Builder.<br>Systems thinker.') !!}
                 </h2>
-                <p class="text-[var(--color-text-muted)] text-lg leading-relaxed mb-10 line-clamp-4 max-w-lx" data-animate>
-                    I'm Thiago Rodrigues — a Product Designer with 10+ years of experience delivering end-to-end digital products for enterprise corporations and growth-stage startups.
+                <p class="text-[var(--color-text-muted)] text-lg leading-relaxed mb-10 max-w-lx" data-animate>
+                    I'm Thiago Rodrigues, a Product Engineer. I help teams find the real problem and turn it into a product people enjoy using, from the first sketch to live.
                 </p>
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-6 mb-10" data-animate>
-                    @foreach([['10+','yrs exp.'],['5','industries'],['3','live products'],['2×','Google Award']] as $stat)
+                    @foreach([['10+','yrs experience'],['5+','industries'],['3','live products'],['2×','Google Award']] as $stat)
                     <div class="border border-[var(--color-border)] rounded-xl p-4 text-center">
                         <p class="font-heading font-bold text-3xl text-[var(--color-accent)]">{{ $stat[0] }}</p>
                         <p class="text-[var(--color-text-muted)] text-xs mt-1">{{ $stat[1] }}</p>
@@ -232,14 +228,14 @@
         <div class="relative mb-20">
             <span class="absolute -top-16 right-0 font-heading font-bold text-[clamp(80px,15vw,200px)] text-[var(--color-text)] opacity-[0.06] select-none leading-none">03</span>
             <p class="text-[var(--color-accent)] font-mono text-xs tracking-widest uppercase mb-4" data-animate>Services</p>
-            <h2 class="font-heading font-bold text-4xl md:text-5xl" data-animate>What I do best</h2>
+            <h2 class="font-heading font-bold text-4xl md:text-5xl" data-animate>How I can help</h2>
         </div>
         <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
             @foreach($services as $service)
             <div class="border border-[var(--color-border)] rounded-2xl p-8 hover:border-[var(--color-accent)]/50 transition-all duration-300 group" data-animate>
-                @if($service->icon)
-                <div class="text-[var(--color-accent)] text-3xl mb-5 group-hover:scale-110 transition-transform inline-block">{{ $service->icon }}</div>
-                @endif
+                <div class="text-[var(--color-accent)] mb-5 group-hover:scale-110 transition-transform inline-block">
+                    <x-service-icon :slug="$service->slug" :glyph="$service->icon" />
+                </div>
                 <h3 class="font-heading font-semibold text-xl mb-3 group-hover:text-[var(--color-accent)] transition-colors">{{ $service->title }}</h3>
                 <p class="text-[var(--color-text-muted)] text-sm leading-relaxed">{{ $service->description }}</p>
             </div>
@@ -300,11 +296,11 @@
             Let's build<br>something.
         </h2>
         <p class="text-[var(--color-text-muted)] text-xl mb-12" data-animate>
-            I'm available for new projects in 2026.
+            Taking on new projects in {{ $availabilityYear }}, from a first prototype to a live product.
         </p>
         <a href="{{ route('contact') }}"
            class="inline-block bg-[var(--color-accent)] text-[var(--color-bg)] font-heading font-bold text-xl px-12 py-6 rounded-full hover:bg-[var(--color-accent-dark)] transition-colors" data-animate>
-            Start a conversation →
+            Start a project →
         </a>
         @if(\App\Models\Setting::get('contact_email'))
         <p class="text-[var(--color-text-muted)] text-sm mt-8" data-animate>
@@ -333,20 +329,36 @@ document.addEventListener('DOMContentLoaded', () => {
     gsap.from('[data-hero-cta]',{ y: 20, duration: 0.7, delay: 1.0, clearProps: 'all' });
     gsap.to('[data-hero-cta]', { opacity: 1, duration: 0.7, delay: 1.0 });
 
-    // Marquee
-    const marquees = document.querySelectorAll('.marquee-inner');
-    if (marquees.length >= 2) {
-        const totalWidth = marquees[0].offsetWidth;
-        gsap.set(marquees[1], { x: totalWidth });
-        gsap.to(marquees, {
-            x: '-=' + totalWidth,
-            ease: 'none',
-            duration: 90,
-            repeat: -1,
-            modifiers: {
-                x: gsap.utils.unitize(x => parseFloat(x) % totalWidth)
-            }
-        });
+    // Marquee: o loop é a animação CSS; o scroll acelera-a e define o sentido, depois volta à velocidade base
+    const marqueeTrack = document.querySelector('[data-marquee] .marquee-track');
+    const marqueeAnimation = marqueeTrack?.getAnimations ? marqueeTrack.getAnimations()[0] : null;
+    if (marqueeAnimation && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        let lastScrollY = window.scrollY;
+        let lastTime = performance.now();
+        let direction = 1;
+        let rate = 1;
+        let targetRate = 1;
+        let frame = 0;
+
+        const easeRate = () => {
+            rate += (targetRate - rate) * 0.1;
+            targetRate += (direction - targetRate) * 0.04;
+            marqueeAnimation.playbackRate = rate;
+            const settled = Math.abs(rate - direction) < 0.01 && Math.abs(targetRate - direction) < 0.01;
+            frame = settled ? 0 : requestAnimationFrame(easeRate);
+        };
+
+        window.addEventListener('scroll', () => {
+            const now = performance.now();
+            const deltaY = window.scrollY - lastScrollY;
+            const elapsed = Math.max(now - lastTime, 16);
+            lastScrollY = window.scrollY;
+            lastTime = now;
+            if (!deltaY) return;
+            direction = deltaY > 0 ? 1 : -1;
+            targetRate = direction * (1 + Math.min(Math.abs(deltaY) / elapsed * 2, 5));
+            if (!frame) frame = requestAnimationFrame(easeRate);
+        }, { passive: true });
     }
 });
 </script>

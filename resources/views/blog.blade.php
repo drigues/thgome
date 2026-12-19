@@ -2,7 +2,7 @@
 
 <section class="pt-40 pb-32">
     <div class="container mx-auto px-6">
-        <h1 class="font-heading font-extrabold leading-none mb-16 text-[clamp(60px,10vw,160px)]" data-split>Blog</h1>
+        <h1 class="page-title mb-16" data-split>Blog</h1>
 
         @if($posts->count())
         <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">

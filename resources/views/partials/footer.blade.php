@@ -2,7 +2,7 @@
     <div class="container mx-auto px-6">
         <div class="flex flex-col md:flex-row items-center justify-between gap-6">
             <p class="text-[var(--color-text-muted)] text-sm font-heading italic">
-                "Designing products that matter."
+                "Designing and shipping products that matter."
             </p>
             <div class="flex items-center gap-6">
                 @if(\App\Models\Setting::get('social_linkedin'))

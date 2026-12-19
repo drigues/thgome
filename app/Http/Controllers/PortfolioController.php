@@ -14,7 +14,6 @@ class PortfolioController extends Controller
     {
         return view('home', [
             'featuredProjects' => Project::active()->featured()->ordered()->with('category')->limit(5)->get(),
-            'categories' => Category::active()->get(),
             'services' => Service::active()->limit(6)->get(),
             'testimonials' => Testimonial::active()->limit(5)->get(),
         ]);

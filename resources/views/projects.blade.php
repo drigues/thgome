@@ -4,7 +4,7 @@
     <div class="container mx-auto px-6">
 
         {{-- Header --}}
-        <h1 class="font-heading font-extrabold leading-none mb-16 text-[clamp(3rem,10vw,120px)]" data-split>Work</h1>
+        <h1 class="page-title mb-16" data-split>Work</h1>
 
         {{-- Filters + Grid --}}
         <div x-data="{ active: 'all' }">

@@ -9,7 +9,7 @@
 
                 <div class="flex items-center gap-3 mb-8" data-animate>
                     <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
-                    <span class="text-[var(--color-text-muted)] text-sm">Available for new projects — 2026</span>
+                    <span class="text-[var(--color-text-muted)] text-sm">Available for new projects — {{ $availabilityYear }}</span>
                 </div>
 
                 <div class="space-y-4 mb-10" data-animate>

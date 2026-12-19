@@ -57,6 +57,7 @@ class Settings extends Page implements HasForms
                 ]),
                 Tabs\Tab::make('Homepage')->schema([
                     TextInput::make('hero_title')->label('Título Hero'),
+                    TextInput::make('hero_secondary_title')->label('Título secundário Hero'),
                     TextInput::make('hero_subtitle')->label('Subtítulo Hero'),
                     TextInput::make('hero_cta_text')->label('Texto do CTA'),
                     TextInput::make('intro_video_label')

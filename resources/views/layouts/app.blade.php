@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ $metaTitle ?? '' }} {{ $metaTitle ? '—' : '' }} {{ \App\Models\Setting::get('site_name', 'Thiago Rodrigues') }} {{ \App\Models\Setting::get('seo_title_suffix', '· Product Designer') }}</title>
+    <title>{{ $metaTitle ?? '' }} {{ $metaTitle ? '—' : '' }} {{ \App\Models\Setting::get('site_name', 'Thiago Rodrigues') }} {{ \App\Models\Setting::get('seo_title_suffix', '· Product Engineer') }}</title>
     <meta name="description" content="{{ $metaDescription ?? \App\Models\Setting::get('site_description', '') }}">
     <meta property="og:title" content="{{ $metaTitle ?? \App\Models\Setting::get('site_name') }}">
     <meta property="og:description" content="{{ $metaDescription ?? \App\Models\Setting::get('site_description') }}">

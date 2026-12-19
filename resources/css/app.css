@@ -50,6 +50,26 @@ html, html.light {
     white-space: nowrap !important;
 }
 
+/* Título de página: o mesmo tamanho no hero da home, About, Work e Blog */
+@layer components {
+    .page-title {
+        @apply font-heading font-extrabold leading-[1.1] text-[clamp(2.25rem,4.8vw,80px)];
+    }
+}
+
+/* Fundo de pontos do hero: mais ténue atrás do texto, mais presente nas margens */
+.hero-dots {
+    -webkit-mask-image: radial-gradient(ellipse 50% 45% at 50% 52%, rgb(0 0 0 / 0.4), #000 100%);
+    mask-image: radial-gradient(ellipse 50% 45% at 50% 52%, rgb(0 0 0 / 0.4), #000 100%);
+}
+
+/* Marquee: a pista tem duas listas iguais, por isso -50% fecha o loop sem salto */
+.marquee-track { animation: marquee 45s linear infinite; will-change: transform; }
+@keyframes marquee { to { transform: translate3d(-50%, 0, 0); } }
+@media (prefers-reduced-motion: reduce) {
+    .marquee-track { animation: none; }
+}
+
 /* Page transition */
 #main-content { transition: opacity 0.3s ease; }
 
