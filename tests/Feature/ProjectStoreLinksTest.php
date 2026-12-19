@@ -16,6 +16,22 @@ it('shows both store badges linking to the stores when the project has them', fu
         ->assertSee('Get it on Google Play');
 });
 
+it('places the get the app label before the two store badges', function () {
+    $project = Project::factory()->withStoreLinks()->create();
+
+    $this->get(route('project', $project))
+        ->assertSuccessful()
+        ->assertSeeInOrder(['Get the app', 'Download on the App Store', 'Get it on Google Play']);
+});
+
+it('shows the store badges on a white background', function () {
+    $project = Project::factory()->withStoreLinks()->create();
+
+    $html = $this->get(route('project', $project))->getContent();
+
+    expect($html)->toMatch('/href="https:\/\/apps\.apple\.com\/app\/id1234567890"[^>]*class="[^"]*bg-white[^"]*"/');
+});
+
 it('shows only the store badge that is filled in', function () {
     $project = Project::factory()->create([
         'google_play_url' => 'https://play.google.com/store/apps/details?id=pt.navego.obidos',
