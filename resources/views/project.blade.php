@@ -49,12 +49,24 @@
 </section>
 
 {{-- COVER IMAGE — responsive aspect ratio --}}
-@if($project->getFirstMediaUrl('cover'))
+@php $coverMedia = $project->getFirstMedia('cover'); @endphp
+@if($coverMedia)
 <div class="w-full overflow-hidden" data-animate>
-    <img src="{{ $project->getFirstMediaUrl('cover') }}"
+    @if($coverMedia->hasGeneratedConversion('hero'))
+    <img src="{{ $coverMedia->getUrl('hero') }}"
+         srcset="{{ $coverMedia->getSrcset('hero') }}"
+         sizes="100vw"
          alt="{{ $project->title }}"
          class="w-full aspect-[4/3] md:aspect-video object-cover object-center"
-         loading="eager">
+         loading="eager"
+         fetchpriority="high">
+    @else
+    <img src="{{ $coverMedia->getUrl() }}"
+         alt="{{ $project->title }}"
+         class="w-full aspect-[4/3] md:aspect-video object-cover object-center"
+         loading="eager"
+         fetchpriority="high">
+    @endif
 </div>
 @endif
 
