@@ -42,7 +42,7 @@ class ObidosProjectSeeder extends Seeder
         $project->restore();
 
         $this->replaceMedia($project, 'cover', ['cover.webp']);
-        $this->replaceMedia($project, 'thumbnail', ['thumbnail.webp']);
+        $this->replaceMedia($project, 'thumbnail', ['01-cover.webp']);
         $this->replaceMedia($project, 'image_block', [
             '03-design-system.webp',
             '04-narrators.webp',

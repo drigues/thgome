@@ -25,7 +25,7 @@ it('creates the Óbidos case with the new copy and the Figma exports', function 
     expect($project->description_two)->not->toContain("What's next");
 
     expect($project->getMedia('cover'))->toHaveCount(1)
-        ->and($project->getMedia('thumbnail'))->toHaveCount(1)
+        ->and($project->getMedia('thumbnail')->pluck('file_name')->all())->toBe(['01-cover.webp'])
         ->and($project->getMedia('image_block')->pluck('file_name')->all())->toBe([
             '03-design-system.webp',
             '04-narrators.webp',
