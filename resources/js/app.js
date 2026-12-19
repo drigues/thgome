@@ -26,6 +26,9 @@ document.addEventListener('DOMContentLoaded', () => {
 document.querySelectorAll('a[href]').forEach(a => {
     if (a.hostname === location.hostname && !a.hasAttribute('target') && !a.href.includes('/admin')) {
         a.addEventListener('click', e => {
+            if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) {
+                return;
+            }
             const href = a.href;
             if (!href.includes('#')) {
                 e.preventDefault();
@@ -35,6 +38,12 @@ document.querySelectorAll('a[href]').forEach(a => {
                 });
             }
         });
+    }
+});
+
+window.addEventListener('pageshow', e => {
+    if (e.persisted) {
+        gsap.set('#main-content', { clearProps: 'opacity' });
     }
 });
 
