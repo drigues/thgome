@@ -65,8 +65,14 @@ class Project extends Model implements HasMedia
             ->performOnCollections('cover')
             ->fit(Fit::Max, 2880, 2880)
             ->format('webp')
-            ->quality(85)
-            ->withResponsiveImages()
+            ->quality(95)
+            ->nonQueued();
+
+        $this->addMediaConversion('hero-md')
+            ->performOnCollections('cover')
+            ->fit(Fit::Max, 1440, 1440)
+            ->format('webp')
+            ->quality(95)
             ->nonQueued();
     }
 

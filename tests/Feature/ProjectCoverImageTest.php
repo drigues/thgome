@@ -7,6 +7,7 @@ use Filament\Forms\Components\SpatieMediaLibraryFileUpload;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Livewire\Livewire;
+use Spatie\MediaLibrary\Conversions\ConversionCollection;
 
 beforeEach(function () {
     Storage::fake('public');
@@ -35,16 +36,29 @@ it('keeps the uploaded cover sharp enough for retina screens without cropping or
         ->getImageResizeUpscale()->toBeFalse();
 });
 
-it('generates a webp hero version of the cover with responsive sizes', function () {
+it('generates a retina and a medium webp version of the cover', function () {
     $media = projectWithCover()->getFirstMedia('cover');
 
     expect($media->hasGeneratedConversion('hero'))->toBeTrue()
+        ->and($media->hasGeneratedConversion('hero-md'))->toBeTrue()
         ->and($media->getUrl('hero'))->toEndWith('.webp')
-        ->and($media->getResponsiveImageUrls('hero'))->not->toBeEmpty();
+        ->and($media->getUrl('hero-md'))->toEndWith('.webp');
 
-    [$width] = getimagesize($media->getPath('hero'));
+    expect(getimagesize($media->getPath('hero'))[0])->toBe(2880)
+        ->and(getimagesize($media->getPath('hero-md'))[0])->toBe(1440);
+});
 
-    expect($width)->toBe(2880);
+it('encodes both cover sizes once at high quality, without lossy responsive copies, so text and gradients stay sharp', function () {
+    $media = projectWithCover()->getFirstMedia('cover');
+
+    $conversions = ConversionCollection::createForMedia($media);
+
+    foreach (['hero', 'hero-md'] as $name) {
+        $conversion = $conversions->getByName($name);
+
+        expect($conversion->getManipulations()->getFirstManipulationArgument('quality'))->toBe(95)
+            ->and($conversion->shouldGenerateResponsiveImages())->toBeFalse();
+    }
 });
 
 it('never upscales a small cover in the hero version', function () {
@@ -63,7 +77,7 @@ it('serves the hero cover with a srcset so each screen gets the right size', fun
 
     expect($html)
         ->toContain('src="'.$media->getUrl('hero').'"')
-        ->toContain('srcset="'.$media->getSrcset('hero').'"')
+        ->toContain('srcset="'.$media->getUrl('hero-md').' 1440w, '.$media->getUrl('hero').' 2880w"')
         ->toContain('sizes="100vw"');
 });
 
