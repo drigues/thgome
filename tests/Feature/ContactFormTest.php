@@ -61,3 +61,10 @@ it('sizes the homepage call to action like the hero title', function () {
         ->assertSuccessful()
         ->assertSee('<h2 class="page-title mb-6" data-split>', false);
 });
+
+it('shows the contact page title on two lines', function () {
+    $this->get('/contact')
+        ->assertSuccessful()
+        ->assertSee("Let's build<br>something.</h1>", false)
+        ->assertDontSee('some-<br>', false);
+});
