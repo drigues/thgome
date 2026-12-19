@@ -51,7 +51,7 @@
 <div class="w-full overflow-hidden" data-animate>
     @if($coverMedia->hasGeneratedConversion('hero'))
     <img src="{{ $coverMedia->getUrl('hero') }}"
-         srcset="{{ $coverMedia->getSrcset('hero') }}"
+         srcset="{{ $coverMedia->hasGeneratedConversion('hero-md') ? $coverMedia->getUrl('hero-md').' 1440w, ' : '' }}{{ $coverMedia->getUrl('hero') }} 2880w"
          sizes="100vw"
          alt="{{ $project->title }}"
          class="w-full aspect-[4/3] md:aspect-video object-cover object-center"
