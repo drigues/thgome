@@ -182,13 +182,15 @@ class ProjectResource extends Resource
                         SpatieMediaLibraryFileUpload::make('cover')
                             ->collection('cover')
                             ->image()
-                            ->imageResizeMode('cover')
-                            ->imageResizeTargetWidth('1200')
-                            ->imageResizeTargetHeight('800')
+                            ->imageResizeMode('contain')
+                            ->imageResizeTargetWidth('2880')
+                            ->imageResizeTargetHeight('1620')
+                            ->imageResizeUpscale(false)
                             ->disk('public')
                             ->visibility('public')
+                            ->maxSize(20480)
                             ->label('Imagem de Capa')
-                            ->helperText('Dimensão recomendada: 1200x800px'),
+                            ->helperText('Mostrada a toda a largura (16:9 no desktop, 4:3 no mobile). Recomendado: 2880×1620px. Imagens maiores são reduzidas sem cortar.'),
                     ]),
 
                     Section::make('Vídeo de Apresentação do Projecto')->schema([
