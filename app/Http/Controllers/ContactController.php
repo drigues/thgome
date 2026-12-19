@@ -2,28 +2,22 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\ContactMessageRequest;
 use App\Mail\ContactMessageReceived;
 use App\Models\ContactMessage;
 use App\Models\Setting;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
 
 class ContactController extends Controller
 {
-    public function submit(Request $request): JsonResponse
+    public function submit(ContactMessageRequest $request): JsonResponse
     {
-        // Honeypot
         if ($request->filled('website')) {
             return response()->json(['success' => true]);
         }
 
-        $validated = $request->validate([
-            'name' => 'required|string|max:255',
-            'email' => 'required|email|max:255',
-            'subject' => 'nullable|string|max:255',
-            'message' => 'required|string|max:5000',
-        ]);
+        $validated = $request->validated();
 
         ContactMessage::create($validated);
 
