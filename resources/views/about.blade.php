@@ -14,7 +14,7 @@
         <div class="grid lg:grid-cols-2 gap-16 items-start">
             <div data-animate>
                 <p class="text-[var(--color-text-muted)] text-lg leading-relaxed mb-6">
-                    I'm Thiago Rodrigues, a Product Engineer with 10+ years of experience in product and software design.
+                    I'm Thiago Rodrigues, a Software Designer and Product Engineer with 10+ years of experience in product and software design.
                 </p>
                 <p class="text-[var(--color-text-muted)] text-lg leading-relaxed mb-6">
                     For many years I've led end-to-end design for enterprise SaaS, fintech and healthcare platforms, shipping products used by thousands of people. From there, my work grew into engineering, covering the whole process: research, interface, front end, back end, testing and QA, deploy and SEO, all in one <span class="whitespace-nowrap">AI-native workflow.</span>
@@ -24,12 +24,10 @@
                 </p>
             </div>
             <div data-animate>
-                @if(\App\Models\Setting::get('about_cv_url'))
-                <a href="{{ asset('storage/' . \App\Models\Setting::get('about_cv_url')) }}" target="_blank"
+                <a href="{{ asset('files/Thiago-Rodrigues-CV.pdf') }}" download
                    class="inline-flex items-center gap-3 bg-[var(--color-accent)] text-[var(--color-bg)] font-semibold px-8 py-4 rounded-full hover:bg-[var(--color-accent-dark)] transition-colors mb-8">
                     Download CV ↓
                 </a>
-                @endif
                 <div class="grid grid-cols-3 gap-4">
                     @foreach([['EN','C1'],['ES','B1'],['PT','Native']] as $lang)
                     <div class="border border-[var(--color-border)] rounded-xl p-4 text-center">
@@ -119,7 +117,7 @@
         <h2 class="font-heading font-bold text-4xl md:text-5xl mb-16" data-animate>Timeline</h2>
         <div class="space-y-0 border-l-2 border-[var(--color-border)] ml-4">
             @foreach([
-                ['2025 — Present','Software Designer / Product Engineer & Consultant','Thr33 Labs (Portugal)','Designing, building and shipping my own products end to end: Granber, Navego and Óbidos Village Guide, from the first sketch to production and the app stores.'],
+                ['2025 — Present','Software Designer, Product Engineer & Consultant','Thr33 Labs (Portugal)','Designing, building and shipping my own products end to end: Granber, Navego and Óbidos Village Guide, from the first sketch to production and the app stores.'],
                 ['2026 — 2026','Product Designer','Mindera (Portugal - Contract)','Led UX/UI projects across different industries, working with Figma AI and front-end agents, including the design system for FeedForward.'],
                 ['2023 — 2025','User Experience Designer','McKesson (USA - Remote)','Enterprise healthcare platform — UX design for McKesson\'s B2B generic-drug platform, covering product recommendations, backorder communication, and cross-team journey mapping.'],
                 ['2023 — 2023','UX/UI Designer','BladeInsight (Portugal - Hybrid)','Establishing UX practices and maturity across teams, unblocked key user journeys and interfaces for Web Inspection and Robotics Control platforms. '],

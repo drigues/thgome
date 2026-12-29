@@ -4,18 +4,14 @@
 <section class="relative min-h-screen flex flex-col justify-center pb-16 overflow-hidden" data-hero>
     <canvas class="hero-dots absolute inset-0 w-full h-full pointer-events-none" data-hero-dots aria-hidden="true"></canvas>
     <div class="container mx-auto px-6 relative z-10 pt-28 flex flex-col items-center text-center">
-        <!--p class="font-mono tracking-[0.25em] uppercase mb-8 opacity-0"
-           style="color: var(--color-neon); background: #111; display: inline-block; padding: 4px 10px; border-radius: 4px; font-size: 0.7rem;"
-           data-hero-tag>
-        </p -->
-        <h1 class="page-title mb-10 mt-0" data-split>
-            <span class="block">{{ \App\Models\Setting::get('hero_title', 'Product Engineer.') }}</span>
-            <span class="block">{{ \App\Models\Setting::get('hero_secondary_title', 'Software Designer.') }}</span>
-        </h1>
-        <p class="text-[var(--color-text-muted)] text-xl mb-12 opacity-0" data-hero-sub>
+        <x-hero-title class="mb-10 mt-0" :lines="[
+            \App\Models\Setting::get('hero_title', 'Software Designer.'),
+            \App\Models\Setting::get('hero_secondary_title', 'Product Engineer.'),
+        ]" />
+        <p class="text-[var(--color-text-muted)] text-xl mb-12 hero-rise [--rise-delay:0.45s]" data-hero-sub>
             {{ \App\Models\Setting::get('hero_subtitle', 'I design, build and ship digital products, from the first sketch to live.') }}
         </p>
-        <div class="flex flex-wrap items-center justify-center gap-4 mb-16 opacity-0" data-hero-cta>
+        <div class="flex flex-wrap items-center justify-center gap-4 mb-16 hero-rise [--rise-delay:0.6s]" data-hero-cta>
             <a href="{{ route('projects') }}"
                class="bg-[var(--color-accent)] text-[var(--color-bg)] font-semibold px-8 py-4 rounded-full hover:bg-[var(--color-accent-dark)] transition-colors">
                 View Work
@@ -25,7 +21,7 @@
                 Get in touch
             </a>
         </div>
-        <div class="flex flex-wrap justify-center gap-6 text-[var(--color-text-muted)] text-xs font-mono opacity-0" data-hero-tag>
+        <div class="flex flex-wrap justify-center gap-6 text-[var(--color-text-muted)] text-xs font-mono hero-rise [--rise-delay:0.75s]" data-hero-tag>
             <span>10+ yrs experience in product</span>
             <span class="text-[var(--color-border)]">/</span>
             <span>5+ industries</span>
@@ -33,9 +29,8 @@
             <span>UK, USA, PT, BR projects</span>
         </div>
     </div>
-    <div class="absolute right-0 top-1/3 w-[50vw] h-[50vw] rounded-full bg-[var(--color-accent)]/4 blur-[100px] pointer-events-none"></div>
     <div class="absolute right-6 top-1/2 -translate-y-1/2 rotate-180 [writing-mode:vertical-rl] text-[10px] tracking-[0.4em] text-[var(--color-text-muted)] opacity-20 whitespace-nowrap hidden lg:block select-none">
-        THIAGO RODRIGUES — PRODUCT ENGINEER
+        THIAGO RODRIGUES — SOFTWARE DESIGNER, PRODUCT ENGINEER
     </div>
 </section>
 
@@ -166,7 +161,7 @@
 
 {{-- MARQUEE: duas listas iguais em loop CSS; a velocidade e o sentido seguem o scroll --}}
 @php
-    $marqueeItems = ['Product Engineering', 'Software Designer', '0→1 Products', 'Product Design', 'Laravel', 'Design Systems', 'UX Research', 'AI-native Workflows', 'App Store & Google Play'];
+    $marqueeItems = ['Software Designer', 'Product Engineer', '0→1 Products', 'Product Design', 'Laravel', 'Design Systems', 'UX Research', 'AI-native Workflows', 'App Store & Google Play'];
 @endphp
 <div class="border-y border-[var(--color-border)] py-4 overflow-hidden" data-marquee>
     <div class="marquee-track flex w-max">
@@ -195,7 +190,7 @@
                     {!! \App\Models\Setting::get('about_title', 'Designer. Builder.<br>Systems thinker.') !!}
                 </h2>
                 <p class="text-[var(--color-text-muted)] text-lg leading-relaxed mb-10 max-w-lx" data-animate>
-                    I'm Thiago Rodrigues, a Product Engineer. I help teams find the real problem and turn it into a product people enjoy using, from the first sketch to live.
+                    I'm Thiago Rodrigues, a Software Designer and Product Engineer. I help teams find the real problem and turn it into a product people enjoy using, from the first sketch to live.
                 </p>
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-6 mb-10" data-animate>
                     @foreach([['10+','yrs experience'],['5+','industries'],['3','live products'],['2×','Google Award']] as $stat)
@@ -292,7 +287,7 @@
 {{-- CTA FINAL --}}
 <section class="py-20 text-center overflow-hidden">
     <div class="container mx-auto px-6">
-        <h2 class="page-title mb-6" data-split>
+        <h2 class="page-title mb-6" data-animate>
             Let's build<br>something.
         </h2>
         <p class="text-[var(--color-text-muted)] text-xl mb-12" data-animate>
@@ -308,27 +303,11 @@
         </p>
         @endif
     </div>
-    <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[80vw] h-[80vw] rounded-full bg-[var(--color-accent)]/3 blur-[120px] pointer-events-none -z-10"></div>
 </section>
 
 @push('scripts')
 <script>
 document.addEventListener('DOMContentLoaded', () => {
-    // Splitting hero title
-    if (window.Splitting) {
-        Splitting({ target: '[data-split]', by: 'chars' });
-        gsap.from('[data-split] .char', {
-            y: '110%', opacity: 0, duration: 0.9,
-            stagger: 0.02, ease: 'power4.out', delay: 0.2
-        });
-    }
-    // Hero elements
-    gsap.to('[data-hero-tag]', { opacity: 1, y: 0, duration: 0.6, delay: 0.1, stagger: 0.3 });
-    gsap.from('[data-hero-sub]',{ y: 30, duration: 0.7, delay: 0.8, clearProps: 'all' });
-    gsap.to('[data-hero-sub]', { opacity: 1, duration: 0.7, delay: 0.8 });
-    gsap.from('[data-hero-cta]',{ y: 20, duration: 0.7, delay: 1.0, clearProps: 'all' });
-    gsap.to('[data-hero-cta]', { opacity: 1, duration: 0.7, delay: 1.0 });
-
     // Marquee: o loop é a animação CSS; o scroll acelera-a e define o sentido, depois volta à velocidade base
     const marqueeTrack = document.querySelector('[data-marquee] .marquee-track');
     const marqueeAnimation = marqueeTrack?.getAnimations ? marqueeTrack.getAnimations()[0] : null;

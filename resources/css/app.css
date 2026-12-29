@@ -1,4 +1,12 @@
-@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap');
+/* Arial com a largura da Inter: o texto não muda de linha quando a fonte web chega */
+@font-face {
+    font-family: 'Inter Fallback';
+    src: local('Arial');
+    size-adjust: 107.97%;
+    ascent-override: 89.7%;
+    descent-override: 22.4%;
+    line-gap-override: 0%;
+}
 
 @tailwind base;
 @tailwind components;
@@ -15,7 +23,7 @@
         --color-accent-dark:#be6900;
         --color-border:     #D0CEC8;
         --font-heading: 'Syne', sans-serif;
-        --font-body:    'Inter', sans-serif;
+        --font-body:    'Inter', 'Inter Fallback', sans-serif;
     }
     html { @apply bg-[var(--color-bg)] text-[var(--color-text)] antialiased; }
     body { font-family: var(--font-body); }
@@ -61,6 +69,23 @@ html, html.light {
 .hero-dots {
     -webkit-mask-image: radial-gradient(ellipse 50% 45% at 50% 52%, rgb(0 0 0 / 0.4), #000 100%);
     mask-image: radial-gradient(ellipse 50% 45% at 50% 52%, rgb(0 0 0 / 0.4), #000 100%);
+}
+
+/* Entrada do hero: só transform e opacity, para correr no compositor mesmo com o JS ainda a carregar */
+.hero-char {
+    animation: hero-rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: calc(0.1s + var(--char-index) * 0.015s);
+    --rise-from: 60%;
+}
+.hero-rise {
+    animation: hero-rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: var(--rise-delay, 0s);
+}
+@keyframes hero-rise {
+    from { opacity: 0; transform: translate3d(0, var(--rise-from, 20px), 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .hero-char, .hero-rise { animation: none; }
 }
 
 /* Marquee: a pista tem duas listas iguais, por isso -50% fecha o loop sem salto */

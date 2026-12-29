@@ -142,6 +142,10 @@ export function initHeroDots(canvas) {
     draw(0);
 
     window.addEventListener('resize', () => {
+        /* No telemóvel a barra de endereço dispara resize a cada scroll sem mudar o tamanho do canvas. */
+        if (canvas.clientWidth === width && canvas.clientHeight === height) {
+            return;
+        }
         resize();
         draw(performance.now() / 1000);
     });

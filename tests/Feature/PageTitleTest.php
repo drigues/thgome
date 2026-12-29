@@ -18,24 +18,24 @@ function pageTitleOf(string $html): string
 
 it('uses the name and role alone on the home page', function () {
     expect(pageTitleOf($this->get('/')->getContent()))
-        ->toBe('Thiago Rodrigues — Product Engineer');
+        ->toBe('Thiago Rodrigues — Software Designer, Product Engineer');
 });
 
 it('puts the page name before the name and role on inner pages', function (string $path, string $title) {
     expect(pageTitleOf($this->get($path)->assertSuccessful()->getContent()))
         ->toBe($title);
 })->with([
-    ['/work', 'Work · Thiago Rodrigues — Product Engineer'],
-    ['/about', 'About · Thiago Rodrigues — Product Engineer'],
-    ['/contact', 'Contact · Thiago Rodrigues — Product Engineer'],
-    ['/privacy', 'Privacy · Thiago Rodrigues — Product Engineer'],
+    ['/work', 'Work · Thiago Rodrigues — Software Designer, Product Engineer'],
+    ['/about', 'About · Thiago Rodrigues — Software Designer, Product Engineer'],
+    ['/contact', 'Contact · Thiago Rodrigues — Software Designer, Product Engineer'],
+    ['/privacy', 'Privacy · Thiago Rodrigues — Software Designer, Product Engineer'],
 ]);
 
 it('names the project in the title of each case study', function () {
     $project = Project::create(['title' => 'Navego Óbidos', 'is_active' => true, 'meta_title' => 'Tourism app']);
 
     expect(pageTitleOf($this->get(route('project', $project))->assertSuccessful()->getContent()))
-        ->toBe('Navego Óbidos · Thiago Rodrigues — Product Engineer');
+        ->toBe('Navego Óbidos · Thiago Rodrigues — Software Designer, Product Engineer');
 });
 
 it('keeps every sitemap title unique and never repeats the name', function () {

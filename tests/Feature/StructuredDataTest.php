@@ -46,7 +46,7 @@ it('describes the person and the website on the home page', function () {
     expect($html)->toContain('"@context":"https:\/\/schema.org"')
         ->and($person)->not->toBeNull()
         ->and($person['name'])->toBe('Thiago Rodrigues')
-        ->and($person['jobTitle'])->toBe('Product Engineer')
+        ->and($person['jobTitle'])->toBe('Software Designer, Product Engineer')
         ->and($person['url'])->toBe(url('/'))
         ->and($person['sameAs'])->toBe([
             'https://www.linkedin.com/in/thgorodrigues/',
