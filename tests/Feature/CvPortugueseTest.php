@@ -38,6 +38,12 @@ it('ships both PDFs with the site', function (string $file) {
     expect(file_get_contents(public_path("files/{$file}"), length: 5))->toBe('%PDF-');
 })->with(['Thiago-Rodrigues-CV.pdf', 'Thiago-Rodrigues-CV-PT.pdf']);
 
+it('keeps each PDF on one page', function (string $file) {
+    $pdf = file_get_contents(public_path("files/{$file}"));
+
+    expect(preg_match_all('/\/Type\s*\/Page\b/', $pdf))->toBe(1);
+})->with(['Thiago-Rodrigues-CV.pdf', 'Thiago-Rodrigues-CV-PT.pdf']);
+
 it('exports both CV pages to PDF with Chrome', function () {
     Process::fake();
 

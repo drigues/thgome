@@ -31,7 +31,7 @@
 {{-- PERFIL --}}
 <section class="cv-section">
     <h2 class="cv-section-title">Perfil</h2>
-    <p class="cv-profile">Software Designer e Product Engineer com mais de 10 anos de experiência em design de produto e de software. Liderei o design de ponta a ponta de plataformas SaaS empresariais, fintech e de saúde. A partir daí, o meu trabalho cresceu para a engenharia: investigação, interface, front end, back end, testes e QA, deploy e SEO. Trabalhei com equipas nos EUA, Reino Unido, Portugal, Irlanda, Chile e Brasil.</p>
+    <p class="cv-profile">Software Designer e Product Engineer com mais de 10 anos em design de produto e de software. Liderei o design de ponta a ponta de plataformas SaaS empresariais, fintech e de saúde. A partir daí, o meu trabalho cresceu para a engenharia: investigação, interface, front end, back end, testes e QA, deploy e SEO. Trabalhei com equipas nos EUA, Reino Unido, Portugal, Irlanda, Chile e Brasil.</p>
 </section>
 
 {{-- COMPETÊNCIAS --}}
@@ -40,15 +40,15 @@
     <div class="cv-skills-grid">
         <div class="cv-skill-block">
             <div class="cv-skill-label">Design · 10+ anos</div>
-            Design de Produto, Investigação UX, Design de Interação, Design Visual, Design Systems, Arquitetura de Informação, Acessibilidade (WCAG), Design Responsivo e Adaptativo
+            Design de Produto, Investigação UX, User Flows e Journey Maps, Design de Interação, Design Visual, Design Systems, Arquitetura de Informação, Acessibilidade (WCAG), Design Responsivo e Adaptativo
         </div>
         <div class="cv-skill-block">
             <div class="cv-skill-label">Prática e processo · 8+ anos</div>
-            Figma e FigJam, Prototipagem rápida, Testes com utilizadores e Analytics, Design Tokens e Theming, Storybook, Agile / Scrum / Kanban, Gestão de stakeholders, Liderança multidisciplinar
+            Figma (Auto Layout, Variants, Variables) e FigJam, Adobe Photoshop e Illustrator, Wireframes e prototipagem rápida, Testes com utilizadores e Analytics, Design Tokens e Theming, Storybook, Jira, Agile / Scrum / Kanban, Gestão de stakeholders, Liderança multidisciplinar
         </div>
         <div class="cv-skill-block">
             <div class="cv-skill-label">Construir e lançar · Em produção</div>
-            Laravel / PHP, Filament / Livewire, Tailwind CSS, JavaScript / TypeScript, React / Next.js, iOS e Android nativos, MySQL / PostgreSQL, Forge / Hetzner / CI, Fluxos de trabalho AI-native (Claude, Codex)
+            Laravel / PHP, Filament / Livewire, HTML / CSS, Tailwind CSS, JavaScript / TypeScript, React / Next.js, iOS e Android nativos, MySQL / PostgreSQL, Forge / Hetzner / CI, Fluxos de trabalho AI-native (Claude, Codex)
         </div>
     </div>
 </section>
@@ -75,7 +75,7 @@
         </div>
         <div class="cv-job-company">Mindera · Portugal (Contrato)</div>
         <ul>
-            <li>Liderança de projetos de UX/UI como Product Designer, com Figma AI e agentes de FE, em diferentes setores.</li>
+            <li>Liderança de projetos de UX/UI como Product Designer, com Figma AI e agentes de FE, em diferentes setores; criação e governance do Design System do FeedForward (96 componentes, 390 variants, tokens light e dark) para outros designers, com developer handoff</li>
         </ul>
     </div>
 
@@ -86,8 +86,8 @@
         </div>
         <div class="cv-job-company">McKesson via Randstad Digital · Texas, EUA (remoto)</div>
         <ul>
-            <li>Liderança do design de ponta a ponta (descoberta, definição e entrega) numa plataforma empresarial de distribuição na área da saúde; entrevistas a utilizadores, workshops com equipas multidisciplinares e mapeamento de fluxos complexos para identificar pontos de fricção e oportunidades de crescimento</li>
-            <li>Design de interfaces de alta fidelidade num Design System de grande escala, com princípios de usabilidade e acessibilidade, para várias equipas de produto; introdução de rituais de revisão de design e alinhamento das decisões com OKRs mensuráveis</li>
+            <li>Liderança do design de ponta a ponta (descoberta, definição e entrega) numa plataforma empresarial de distribuição na saúde; entrevistas a utilizadores, workshops multidisciplinares e mapeamento de fluxos complexos para identificar fricções e oportunidades de crescimento</li>
+            <li>Design de interfaces de alta fidelidade e contributo com componentes para um Design System de grande escala, com princípios de usabilidade e acessibilidade, em várias equipas de produto; rituais de revisão de design e decisões alinhadas com OKRs mensuráveis</li>
         </ul>
     </div>
 

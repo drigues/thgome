@@ -91,7 +91,7 @@
                 <p class="text-[var(--color-accent)] font-mono text-xs tracking-widest uppercase mb-2">Process & Tools · 8+ yrs</p>
                 <h3 class="font-heading font-semibold text-xl mb-6">Craft & Workflow</h3>
                 <ul class="space-y-3 text-[var(--color-text-muted)] text-sm">
-                    @foreach(['Figma & FigJam','Rapid prototyping','User Testing & Analytics','Design Tokens & Theming','Storybook','Agile / Scrum / Kanban','Stakeholder Management','Cross-functional Leadership','Workshop Facilitation'] as $skill)
+                    @foreach(['Figma & FigJam','Adobe Photoshop & Illustrator','Rapid prototyping','User Testing & Analytics','Design Tokens & Theming','Storybook','Agile / Scrum / Kanban','Stakeholder Management','Cross-functional Leadership','Workshop Facilitation'] as $skill)
                     <li class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-[var(--color-accent)]"></span>{{ $skill }}</li>
                     @endforeach
                 </ul>
@@ -101,7 +101,7 @@
                 <p class="text-[var(--color-accent)] font-mono text-xs tracking-widest uppercase mb-2">Engineering · In production</p>
                 <h3 class="font-heading font-semibold text-xl mb-6">Build & Ship</h3>
                 <ul class="space-y-3 text-[var(--color-text-muted)] text-sm">
-                    @foreach(['Laravel / PHP','Filament / Livewire / Alpine.js','Tailwind CSS','JavaScript / TypeScript','React / Next.js','Native iOS & Android','MySQL / PostgreSQL','Forge / Hetzner / CI','AI-native workflows (Claude, Codex)'] as $skill)
+                    @foreach(['Laravel / PHP','Filament / Livewire / Alpine.js','HTML / CSS','Tailwind CSS','JavaScript / TypeScript','React / Next.js','Native iOS & Android','MySQL / PostgreSQL','Forge / Hetzner / CI','AI-native workflows (Claude, Codex)'] as $skill)
                     <li class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-[var(--color-accent)]"></span>{{ $skill }}</li>
                     @endforeach
                 </ul>
@@ -120,9 +120,9 @@
                 ['2025 — Present','Software Designer, Product Engineer & Consultant','Thr33 Labs (Portugal)','Designing, building and shipping my own products end to end: Granber, Navego and Óbidos Village Guide, from the first sketch to production and the app stores.'],
                 ['2026 — 2026','Product Designer','Mindera (Portugal - Contract)','Led UX/UI projects across different industries, working with Figma AI and front-end agents, including the design system for FeedForward.'],
                 ['2023 — 2025','User Experience Designer','McKesson (USA - Remote)','Enterprise healthcare platform — UX design for McKesson\'s B2B generic-drug platform, covering product recommendations, backorder communication, and cross-team journey mapping.'],
-                ['2023 — 2023','UX/UI Designer','BladeInsight (Portugal - Hybrid)','Establishing UX practices and maturity across teams, unblocked key user journeys and interfaces for Web Inspection and Robotics Control platforms. '],
+                ['2023 — 2023','UX/UI Designer','BladeInsight (Portugal - Hybrid)','Established UX practices and maturity across teams, unblocked key user journeys and interfaces for Web Inspection and Robotics Control platforms. '],
                 ['2021 — 2023','UX Generalist','MindTools (Edinburgh/UK - Remote)','UX research, design system, and interface design for a learning platform with 2M+ professionals — covering a B2C website redesign, an internal CMS, and discovery work on search and content recommendation.'],
-                ['2019 — 2021','Service Designer','Montepascual (Ceará/Brazil)','Managing teams, projects, and events for the co-brands under SDG Actions, Customer Experience, Branding, Marketing, Sales Strategy, and Social Media.'],
+                ['2019 — 2021','Service Designer','Montepascual (Ceará/Brazil)','Managed teams, projects, and events for the co-brands under SDG Actions, Customer Experience, Branding, Marketing, Sales Strategy, and Social Media.'],
                 ['2015 — 2019','UX/UI Designer','Progress Systems (Dublin/Ireland)','Designed financial websites, online banking, and mobile banking experiences end-to-end with usability and accessibility principles; delivered 200+ CSS components, a full UI Design System, and measurable CTR improvements.'],
                 ['2011 — 2015','Web Designer','Freelancer','Consultant, product developer, and UX/UI designer delivering digital products across Ireland, Chile, and Brazil.'],
                 ['2008 — 2011','Web Designer','Edson Queiroz Group (Ceará/Brazil)','Working with requirements analysis, prototyping, interaction design, user interface design, web development, usability test, and user interview for one of Brazil\'s largest conglomerates.'],
