@@ -194,7 +194,7 @@ it('drops the made-up about headline and shows the stored about title', function
     $this->get('/about')
         ->assertDontSee('Designer by trade')
         ->assertDontSee('Engineer by choice')
-        ->assertSee('Designer. Builder.<br>Systems thinker.', false);
+        ->assertSee('<span class="sr-only">Designer. Builder. Systems thinker.</span>', false);
 });
 
 it('tells the design story first and then the whole build process on the about page', function () {

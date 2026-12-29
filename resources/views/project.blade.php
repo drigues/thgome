@@ -5,18 +5,16 @@
     <div class="container mx-auto px-6">
         <div class="max-w-8xl">
             @if($project->category)
-            <span class="text-[var(--color-accent)] font-mono text-xs tracking-widest uppercase mb-4 block" data-animate>
+            <span class="text-[var(--color-accent)] font-mono text-xs tracking-widest uppercase mb-4 block hero-rise">
                 {{ $project->category->name }}
             </span>
             @endif
-            <h1 class="font-heading font-extrabold leading-[1.0] mb-6 text-[clamp(2rem,5.5vw,90px)]" data-animate>
-                {{ $project->title }}
-            </h1>
+            <x-split-title class="font-heading font-extrabold leading-[1.0] mb-6 text-[clamp(2rem,5.5vw,90px)]" :lines="[$project->title]" />
             @if($project->excerpt)
-            <p class="text-[var(--color-text-muted)] text-xl max-w-2xl" data-animate>{{ $project->excerpt }}</p>
+            <p class="text-[var(--color-text-muted)] text-xl max-w-2xl hero-rise [--rise-delay:0.3s]">{{ $project->excerpt }}</p>
             @endif
         </div>
-        <div class="flex flex-wrap gap-10 mt-10 pt-10 border-t border-[var(--color-border)]" data-animate>
+        <div class="flex flex-wrap gap-10 mt-10 pt-10 border-t border-[var(--color-border)] hero-rise [--rise-delay:0.45s]">
             @if($project->client)
             <div>
                 <p class="text-[var(--color-text-muted)] text-xs uppercase tracking-widest mb-1">Client</p>
@@ -357,28 +355,14 @@ function projectLightbox(images) {
         },
     };
 }
+@if($project->getFirstMediaUrl('cover'))
 document.addEventListener('DOMContentLoaded', () => {
-    if (window.Splitting) {
-        Splitting({ target: 'h1', by: 'chars' });
-        gsap.from('h1 .char', {
-            y: '100%', opacity: 0, duration: 0.8,
-            stagger: 0.02, ease: 'power4.out', delay: 0.1
-        });
-    }
-    gsap.utils.toArray('[data-animate]').forEach(el => {
-        gsap.fromTo(el,
-            { y: 40, opacity: 0 },
-            { y: 0, opacity: 1, duration: 0.8, ease: 'power3.out',
-              scrollTrigger: { trigger: el, start: 'top 88%' } }
-        );
-    });
-    @if($project->getFirstMediaUrl('cover'))
     gsap.to('.cover-parallax', {
         yPercent: 15, ease: 'none',
         scrollTrigger: { trigger: '.cover-parallax', start: 'top top', end: 'bottom top', scrub: true }
     });
-    @endif
 });
+@endif
 </script>
 @endpush
 

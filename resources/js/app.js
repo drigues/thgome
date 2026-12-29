@@ -2,19 +2,21 @@ import './consent';
 import Alpine from 'alpinejs';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import Splitting from 'splitting';
 import { initHeroDots } from './hero-dots';
 
 gsap.registerPlugin(ScrollTrigger);
 window.Alpine = Alpine;
 window.gsap = gsap;
 window.ScrollTrigger = ScrollTrigger;
-window.Splitting = Splitting;
 
 document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('[data-hero-dots]').forEach(canvas => initHeroDots(canvas));
 
-    gsap.utils.toArray('[data-animate]').forEach(el => {
+    /* O que já está no ecrã fica como está: escondê-lo para o animar fazia a página piscar no loading. */
+    const belowFold = gsap.utils.toArray('[data-animate]')
+        .filter(el => el.getBoundingClientRect().top >= window.innerHeight);
+
+    belowFold.forEach(el => {
         gsap.fromTo(el,
             { y: 40, opacity: 0 },
             { y: 0, opacity: 1, duration: 0.7, ease: 'power3.out',

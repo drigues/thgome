@@ -1,7 +1,7 @@
 @props(['alt' => ''])
 
 {{-- Lightbox — navega dentro da galeria/bloco (estado gerido por projectLightbox()) --}}
-<div x-show="isOpen" x-transition x-ref="dialog" tabindex="-1"
+<div x-show="isOpen" x-cloak x-transition x-ref="dialog" tabindex="-1"
      role="dialog" aria-modal="true" aria-label="Galeria de imagens"
      class="fixed inset-0 bg-black/90 z-50 flex items-center justify-center p-4 focus:outline-none"
      @click.self="close()"

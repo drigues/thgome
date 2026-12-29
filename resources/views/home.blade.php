@@ -4,7 +4,7 @@
 <section class="relative min-h-screen flex flex-col justify-center pb-16 overflow-hidden" data-hero>
     <canvas class="hero-dots absolute inset-0 w-full h-full pointer-events-none" data-hero-dots aria-hidden="true"></canvas>
     <div class="container mx-auto px-6 relative z-10 pt-28 flex flex-col items-center text-center">
-        <x-hero-title class="mb-10 mt-0" :lines="[
+        <x-split-title class="page-title mb-10 mt-0" word-per-line :lines="[
             \App\Models\Setting::get('hero_title', 'Software Designer.'),
             \App\Models\Setting::get('hero_secondary_title', 'Product Engineer.'),
         ]" />
@@ -248,7 +248,7 @@
         <h2 class="font-heading font-bold text-4xl md:text-5xl mb-16" data-animate>What people say</h2>
         <div x-data="{ active: 0 }" class="relative">
             @foreach($testimonials as $i => $t)
-            <div x-show="active === {{ $i }}"
+            <div x-show="active === {{ $i }}" @if($i > 0) x-cloak @endif
                  x-transition:enter="transition duration-500"
                  x-transition:enter-start="opacity-0 translate-y-4"
                  class="max-w-4xl">

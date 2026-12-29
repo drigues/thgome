@@ -65,6 +65,6 @@ it('sizes the homepage call to action like the hero title', function () {
 it('shows the contact page title on two lines', function () {
     $this->get('/contact')
         ->assertSuccessful()
-        ->assertSee("Let's build<br>something.</h1>", false)
+        ->assertSee('<span class="sr-only">Let&#039;s build something.</span>', false)
         ->assertDontSee('some-<br>', false);
 });
