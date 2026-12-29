@@ -1,14 +1,14 @@
 <?php
 
-it('presents the CV as a Product Engineer and Software Designer', function () {
+it('presents the CV as a Software Designer and Product Engineer', function () {
     $this->get('/cv')
         ->assertSuccessful()
-        ->assertSee('<title>Thiago Rodrigues — Product Engineer CV</title>', false)
+        ->assertSee('<title>Thiago Rodrigues — Software Designer, Product Engineer CV</title>', false)
         ->assertSeeInOrder([
             '<h1 class="cv-name">Thiago Rodrigues</h1>',
             '<p class="cv-role">',
-            '<span>Product Engineer</span>',
             '<span>Software Designer</span>',
+            '<span>Product Engineer</span>',
             '</p>',
         ], false)
         ->assertDontSee('Product Engineer / Software Designer')
@@ -18,7 +18,7 @@ it('presents the CV as a Product Engineer and Software Designer', function () {
 
 it('opens the CV profile with the same story as the about page', function () {
     $this->get('/cv')
-        ->assertSee('Product Engineer with 10+ years of experience in product and software design')
+        ->assertSee('Software Designer and Product Engineer with 10+ years in product and software design')
         ->assertSee('From there, my work grew into engineering: research, interface, front end, back end, testing and QA, deploy and SEO.', false)
         ->assertDontSee('Today I take on');
 });
@@ -48,7 +48,7 @@ it('lists the same three skill blocks as the about page', function () {
 it('shows Thr33 Labs and Mindera with the roles and dates of the about page', function () {
     $this->get('/cv')
         ->assertSeeInOrder([
-            'Software Designer / Product Engineer &amp; Consultant', 'Aug 2025 – Present', 'Thr33 Labs · Portugal',
+            'Software Designer, Product Engineer &amp; Consultant', 'Aug 2025 – Present', 'Thr33 Labs · Portugal',
             'Product Designer', 'Aug 2026 – Dec 2026', 'Mindera · Portugal (Contract)',
             'User Experience Designer', 'McKesson',
         ], false)

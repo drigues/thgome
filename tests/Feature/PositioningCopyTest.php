@@ -27,13 +27,13 @@ it('no longer calls Thiago a Product Designer on the home and contact pages', fu
 ]);
 
 it('stores the Product Engineer positioning in the site settings', function () {
-    expect(Setting::get('hero_title'))->toBe('Product Engineer.')
-        ->and(Setting::get('hero_secondary_title'))->toBe('Software Designer.')
+    expect(Setting::get('hero_title'))->toBe('Software Designer.')
+        ->and(Setting::get('hero_secondary_title'))->toBe('Product Engineer.')
         ->and(Setting::get('hero_subtitle'))->toEndWith('from the first sketch to live.')
-        ->and(Setting::get('seo_title_suffix'))->toBe('— Product Engineer')
-        ->and(Setting::get('site_tagline'))->toBe('Product Engineer · Design + Code')
+        ->and(Setting::get('seo_title_suffix'))->toBe('— Software Designer, Product Engineer')
+        ->and(Setting::get('site_tagline'))->toBe('Software Designer, Product Engineer · Design + Code')
         ->and(Setting::get('about_title'))->toBe('Designer. Builder.<br>Systems thinker.')
-        ->and(Setting::get('about_text'))->toContain('Product Engineer');
+        ->and(Setting::get('about_text'))->toContain('a Software Designer and Product Engineer');
 });
 
 it('introduces Thiago Rodrigues in the about text setting', function () {
@@ -63,16 +63,15 @@ it('signs the pages as Thiago Rodrigues', function (string $path) {
     'work' => '/work',
 ]);
 
-it('gives Product Engineer and Software Designer the same weight in the hero', function () {
+it('gives Software Designer and Product Engineer the same weight in the hero', function () {
     $this->get('/')
-        ->assertSee('<span class="block">Product Engineer.</span>', false)
-        ->assertSee('<span class="block">Software Designer.</span>', false)
-        ->assertSeeInOrder(['Product Engineer.', 'Software Designer.', 'from the first sketch to live.'])
+        ->assertSee('<h1 class="page-title', false)
+        ->assertSeeInOrder(['Software Designer.', 'Product Engineer.', 'from the first sketch to live.'])
         ->assertSeeInOrder(['10+ yrs experience in product', '5+ industries', 'UK, USA, PT, BR projects']);
 });
 
-it('lists Software Designer in the marquee', function () {
-    $this->get('/')->assertSee('data-marquee', false)->assertSeeInOrder(['data-marquee', 'Software Designer'], false);
+it('lists Software Designer and Product Engineer in the marquee', function () {
+    $this->get('/')->assertSee('data-marquee', false)->assertSeeInOrder(['data-marquee', 'Software Designer', 'Product Engineer'], false);
 });
 
 it('restores the original about snippet on the home page', function () {
@@ -81,7 +80,7 @@ it('restores the original about snippet on the home page', function () {
         ->assertSee('moved the needle')
         ->assertSee('Designer. Builder.<br>Systems thinker.', false)
         ->assertSee('I work to find the balance between user needs and business goals — where every design decision truly matters.')
-        ->assertSee("I'm Thiago Rodrigues, a Product Engineer. I help teams find the real problem", false)
+        ->assertSee("I'm Thiago Rodrigues, a Software Designer and Product Engineer. I help teams find the real problem", false)
         ->assertDontSee('understanding the real problem')
         ->assertDontSee('research, interface, front end, back end')
         ->assertDontSee('I used to hand my designs over')
@@ -200,7 +199,7 @@ it('drops the made-up about headline and shows the stored about title', function
 
 it('tells the design story first and then the whole build process on the about page', function () {
     $this->get('/about')
-        ->assertSee("I'm Thiago Rodrigues, a Product Engineer with 10+ years of experience in product and software design.", false)
+        ->assertSee("I'm Thiago Rodrigues, a Software Designer and Product Engineer with 10+ years of experience in product and software design.", false)
         ->assertSee("For many years I've led end-to-end design for enterprise SaaS, fintech and healthcare platforms", false)
         ->assertSee('From there, my work grew into engineering, covering the whole process: research, interface, front end, back end, testing and QA, deploy and SEO, all in one <span class="whitespace-nowrap">AI-native workflow.</span>', false)
         ->assertDontSee('Today I take on')
@@ -233,8 +232,25 @@ it('lists the skills with craft before build', function () {
 it('shows the current Thr33 Labs role and the Mindera contract in the timeline', function () {
     $this->get('/about')
         ->assertSeeInOrder([
-            '2025 — Present', 'Software Designer / Product Engineer & Consultant', 'Thr33 Labs (Portugal)',
+            '2025 — Present', 'Software Designer, Product Engineer & Consultant', 'Thr33 Labs (Portugal)',
             '2026 — 2026', 'Product Designer', 'Mindera (Portugal - Contract)',
             '2023 — 2025', 'User Experience Designer', 'McKesson',
         ]);
+});
+
+it('keeps settings edited by hand and can be rolled back when the wording order changes', function () {
+    $migration = require collect(glob(database_path('migrations/*_put_software_designer_first_in_settings.php')))->sole();
+
+    $migration->down();
+    expect(Setting::get('hero_title'))->toBe('Product Engineer.')
+        ->and(Setting::get('job_title'))->toBe('Product Engineer')
+        ->and(Setting::get('about_text'))->toContain('a Product Engineer with');
+
+    Setting::set('site_tagline', 'Edited by hand');
+    $migration->up();
+    $migration->up();
+    expect(Setting::get('hero_title'))->toBe('Software Designer.')
+        ->and(Setting::get('hero_secondary_title'))->toBe('Product Engineer.')
+        ->and(Setting::get('job_title'))->toBe('Software Designer, Product Engineer')
+        ->and(Setting::get('site_tagline'))->toBe('Edited by hand');
 });

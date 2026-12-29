@@ -15,4 +15,5 @@ Route::get('/blog', [PortfolioController::class, 'blog'])->name('blog');
 Route::get('/blog/{post:slug}', [PortfolioController::class, 'post'])->name('post');
 Route::get('/privacy', [PortfolioController::class, 'privacy'])->name('privacy');
 Route::get('/cv', [PortfolioController::class, 'cv'])->name('cv');
+Route::get('/cv-pt', [PortfolioController::class, 'cvPt'])->name('cv.pt');
 Route::get('/sitemap.xml', [PortfolioController::class, 'sitemap']);

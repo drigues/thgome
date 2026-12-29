@@ -76,6 +76,11 @@ class PortfolioController extends Controller
         return view('cv');
     }
 
+    public function cvPt(): View
+    {
+        return view('cv-pt');
+    }
+
     public function privacy(): View
     {
         return view('privacy', [

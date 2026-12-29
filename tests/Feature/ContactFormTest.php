@@ -59,7 +59,7 @@ it('asks for JSON and shows field errors on the contact page', function () {
 it('sizes the homepage call to action like the hero title', function () {
     $this->get('/')
         ->assertSuccessful()
-        ->assertSee('<h2 class="page-title mb-6" data-split>', false);
+        ->assertSee('<h2 class="page-title mb-6" data-animate>', false);
 });
 
 it('shows the contact page title on two lines', function () {

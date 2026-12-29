@@ -5,12 +5,12 @@ namespace App\Support;
 use App\Models\Setting;
 
 /**
- * The one place that builds the document title: "Work · Thiago Rodrigues — Product Engineer"
+ * The one place that builds the document title: "Work · Thiago Rodrigues — Software Designer, Product Engineer"
  * on inner pages, and the name and role alone on the home page.
  */
 class PageTitle
 {
-    public const DEFAULT_JOB_TITLE = 'Product Engineer';
+    public const DEFAULT_JOB_TITLE = 'Software Designer, Product Engineer';
 
     public static function siteName(): string
     {

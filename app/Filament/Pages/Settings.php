@@ -3,7 +3,6 @@
 namespace App\Filament\Pages;
 
 use App\Models\Setting;
-use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\Tabs;
 use Filament\Forms\Components\Textarea;
@@ -74,14 +73,9 @@ class Settings extends Page implements HasForms
                     RichEditor::make('about_text')->label('Texto Sobre')->toolbarButtons([
                         'bold', 'italic', 'h2', 'h3', 'bulletList', 'orderedList', 'link',
                     ]),
-                    FileUpload::make('about_cv_url')
-                        ->label('CV (PDF)')
-                        ->disk('public')
-                        ->directory('documents')
-                        ->acceptedFileTypes(['application/pdf']),
                 ]),
                 Tabs\Tab::make('SEO')->schema([
-                    TextInput::make('job_title')->label('Profissão (title e JSON-LD)')->placeholder('Product Engineer'),
+                    TextInput::make('job_title')->label('Profissão (title e JSON-LD)')->placeholder('Software Designer, Product Engineer'),
                     TextInput::make('google_analytics_id')->label('Google Analytics ID')->placeholder('G-XXXXXXXXXX'),
                 ]),
             ]),
