@@ -67,7 +67,7 @@
         @media print {
             @page {
                 size: A4;
-                margin: 11mm 14mm;
+                margin: 10mm 14mm;
             }
 
             html { background: white !important; }

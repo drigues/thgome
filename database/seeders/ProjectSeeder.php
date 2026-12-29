@@ -160,7 +160,7 @@ HTML,
             ],
             [
                 'title' => 'MindTools',
-                'excerpt' => 'Redesigning the core learning experience for 30M+ global users — research, prototyping, and 3 major feature launches.',
+                'excerpt' => 'Redesigning the core learning experience for 2M+ global users — research, prototyping, and 3 major feature launches.',
                 'client' => 'MindTools',
                 'year' => '2023',
                 'url' => null,
@@ -171,7 +171,7 @@ HTML,
                 'cover_url' => 'https://images.pexels.com/photos/3184338/pexels-photo-3184338.jpeg',
                 'description' => <<<'HTML'
 <h2>Overview</h2>
-<p>MindTools is one of the world's leading learning platforms with 30M+ users globally. I redesigned the core learning experience, led research sprints, and shipped three major features that transformed how users discover and engage with content.</p>
+<p>MindTools is one of the world's leading learning platforms with 2M+ users globally. I redesigned the core learning experience, led research sprints, and shipped three major features that transformed how users discover and engage with content.</p>
 
 <h3>The Challenge</h3>
 <p>Despite massive traffic, engagement metrics were declining. Users found content but didn't complete learning paths. The platform's information architecture had grown organically over 25 years, creating a fragmented experience that made progressive learning nearly impossible.</p>
@@ -272,7 +272,7 @@ HTML,
             try {
                 $project->addMediaFromUrl($coverUrl)->toMediaCollection('cover');
             } catch (\Exception $e) {
-                logger('Media: ' . $e->getMessage());
+                logger('Media: '.$e->getMessage());
             }
         }
     }

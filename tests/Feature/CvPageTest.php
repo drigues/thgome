@@ -39,7 +39,7 @@ it('lists the same three skill blocks as the about page', function () {
             'Build & Ship · In production',
         ], false)
         ->assertSee('Native iOS & Android', false)
-        ->assertSee('Laravel / PHP, Filament / Livewire, Tailwind CSS, JavaScript / TypeScript', false)
+        ->assertSee('Laravel / PHP, Filament / Livewire, HTML / CSS, Tailwind CSS, JavaScript / TypeScript', false)
         ->assertDontSee('Alpine.js')
         ->assertSee('MySQL / PostgreSQL')
         ->assertSee('AI-native workflows (Claude, Codex)');
@@ -52,7 +52,8 @@ it('shows Thr33 Labs and Mindera with the roles and dates of the about page', fu
             'Product Designer', 'Aug 2026 – Dec 2026', 'Mindera · Portugal (Contract)',
             'User Experience Designer', 'McKesson',
         ], false)
-        ->assertSee('Leading UX/UI projects as a Product Designer with Figma AI and FE agents across different industries')
+        ->assertSee('Led UX/UI projects as a Product Designer with Figma AI and FE agents across different industries')
+        ->assertDontSee('Leading UX/UI projects')
         ->assertDontSee('At Mindera -')
         ->assertDontSee('Ago 2025');
 });
@@ -95,3 +96,30 @@ it('tells the same story as the CV on the about page', function () {
         ->assertDontSee('Universidade Europeia')
         ->assertDontSee('Design Thinking and Innovation');
 });
+
+it('names the design tools and deliverables recruiters look for', function (string $path, array $terms) {
+    $html = html_entity_decode($this->get($path)->assertSuccessful()->getContent());
+
+    expect($html)->toContain(...$terms);
+})->with([
+    'english' => ['/cv', ['Auto Layout, Variants, Variables', 'Adobe Photoshop & Illustrator', 'User Flows & Journey Maps', 'Wireframing', 'Jira', 'HTML / CSS']],
+    'portuguese' => ['/cv-pt', ['Auto Layout, Variants, Variables', 'Adobe Photoshop e Illustrator', 'User Flows e Journey Maps', 'Wireframes', 'Jira', 'HTML / CSS']],
+    'about' => ['/about', ['Adobe Photoshop & Illustrator', 'HTML / CSS']],
+]);
+
+it('shows the design system work at Mindera and McKesson', function () {
+    $this->get('/cv')
+        ->assertSee('created and governed the FeedForward Design System (96 components, 390 variants, light and dark tokens)')
+        ->assertSee('contributed components to a large-scale Design System');
+
+    $this->get('/cv-pt')
+        ->assertSee('criação e governance do Design System do FeedForward (96 componentes, 390 variants, tokens light e dark)')
+        ->assertSee('contributo com componentes para um Design System de grande escala');
+});
+
+it('describes roles that ended in the past tense', function (string $path) {
+    $this->get($path)
+        ->assertSee('Managed teams, projects, and events')
+        ->assertDontSee('Managing teams')
+        ->assertDontSee('Establishing UX');
+})->with(['/cv', '/about']);

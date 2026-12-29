@@ -40,15 +40,15 @@
     <div class="cv-skills-grid">
         <div class="cv-skill-block">
             <div class="cv-skill-label">Design Core · 10+ yrs</div>
-            Product Design, UX Research, Interaction Design, Visual Design, Design Systems, Information Architecture, Accessibility (WCAG), Responsive & Adaptive Design
+            Product Design, UX Research, User Flows & Journey Maps, Interaction Design, Visual Design, Design Systems, Information Architecture, Accessibility (WCAG), Responsive & Adaptive Design
         </div>
         <div class="cv-skill-block">
             <div class="cv-skill-label">Craft & Workflow · 8+ yrs</div>
-            Figma & FigJam, Rapid prototyping, User Testing & Analytics, Design Tokens & Theming, Storybook, Agile / Scrum / Kanban, Stakeholder Management, Cross-functional Leadership
+            Figma (Auto Layout, Variants, Variables) & FigJam, Adobe Photoshop & Illustrator, Wireframing & rapid prototyping, User Testing & Analytics, Design Tokens & Theming, Storybook, Jira, Agile / Scrum / Kanban, Stakeholder Management, Cross-functional Leadership
         </div>
         <div class="cv-skill-block">
             <div class="cv-skill-label">Build & Ship · In production</div>
-            Laravel / PHP, Filament / Livewire, Tailwind CSS, JavaScript / TypeScript, React / Next.js, Native iOS & Android, MySQL / PostgreSQL, Forge / Hetzner / CI, AI-native workflows (Claude, Codex)
+            Laravel / PHP, Filament / Livewire, HTML / CSS, Tailwind CSS, JavaScript / TypeScript, React / Next.js, Native iOS & Android, MySQL / PostgreSQL, Forge / Hetzner / CI, AI-native workflows (Claude, Codex)
         </div>
     </div>
 </section>
@@ -75,7 +75,7 @@
         </div>
         <div class="cv-job-company">Mindera · Portugal (Contract)</div>
         <ul>
-            <li>Leading UX/UI projects as a Product Designer with Figma AI and FE agents across different industries.</li>
+            <li>Led UX/UI projects as a Product Designer with Figma AI and FE agents across different industries; created and governed the FeedForward Design System (96 components, 390 variants, light and dark tokens) for other designers to use, with developer handoff</li>
         </ul>
     </div>
 
@@ -87,7 +87,7 @@
         <div class="cv-job-company">McKesson via Randstad Digital · Texas, USA remote</div>
         <ul>
             <li>Led end-to-end design across discovery, definition, and delivery for an enterprise healthcare distribution platform; conducted user interviews, facilitated cross-functional workshops, and mapped complex workflows to identify friction points and growth opportunities</li>
-            <li>Designed high-fidelity interfaces within a large-scale Design System with usability and accessibility principles across multiple product squads, introducing design review rituals and aligning decisions with measurable OKRs</li>
+            <li>Designed high-fidelity interfaces and contributed components to a large-scale Design System with usability and accessibility principles across multiple product squads, introducing design review rituals and aligning decisions with measurable OKRs</li>
         </ul>
     </div>
 
@@ -122,7 +122,7 @@
         </div>
         <div class="cv-job-company">Montepascual · Ceará, Brazil</div>
         <ul>
-            <li>Managing teams, projects, and events under SDG Actions, Customer Experience, Branding, Marketing, and Sales Strategy.</li>
+            <li>Managed teams, projects, and events under SDG Actions, Customer Experience, Branding, Marketing, and Sales Strategy.</li>
         </ul>
     </div>
 
