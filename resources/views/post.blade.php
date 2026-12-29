@@ -4,14 +4,12 @@
     <div class="container mx-auto px-6">
         {{-- Header --}}
         <div class="max-w-3xl mx-auto mb-16">
-            <p class="text-[var(--color-text-muted)] text-sm mb-4" data-animate>
+            <p class="text-[var(--color-text-muted)] text-sm mb-4 hero-rise">
                 {{ $post->published_at?->format('d M Y') }}
             </p>
-            <h1 class="font-heading font-extrabold text-4xl md:text-6xl leading-none mb-6" data-split>
-                {{ $post->title }}
-            </h1>
+            <x-split-title class="font-heading font-extrabold text-4xl md:text-6xl leading-none mb-6" :lines="[$post->title]" />
             @if($post->excerpt)
-            <p class="text-[var(--color-text-muted)] text-xl" data-animate>{{ $post->excerpt }}</p>
+            <p class="text-[var(--color-text-muted)] text-xl hero-rise [--rise-delay:0.3s]">{{ $post->excerpt }}</p>
             @endif
         </div>
 
@@ -43,17 +41,4 @@
     </div>
 </div>
 
-@push('scripts')
-<script>
-document.addEventListener('DOMContentLoaded', () => {
-    if (window.Splitting) {
-        Splitting({ target: '[data-split]', by: 'chars' });
-        gsap.from('[data-split] .char', {
-            y: '110%', opacity: 0, duration: 0.9,
-            stagger: 0.02, ease: 'power4.out', delay: 0.2
-        });
-    }
-});
-</script>
-@endpush
 </x-app-layout>

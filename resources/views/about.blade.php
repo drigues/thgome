@@ -3,8 +3,8 @@
 {{-- HERO --}}
 <section class="pt-24 md:pt-40 pb-20">
     <div class="container mx-auto px-6">
-        <p class="text-[var(--color-accent)] font-mono text-xs tracking-[0.25em] uppercase mb-8" data-animate>About</p>
-        <h1 class="page-title" data-split>{!! \App\Models\Setting::get('about_title', 'Designer. Builder.<br>Systems thinker.') !!}</h1>
+        <p class="text-[var(--color-accent)] font-mono text-xs tracking-[0.25em] uppercase mb-8 hero-rise">About</p>
+        <x-split-title class="page-title" word-per-line :lines="\App\Support\TitleLines::fromHtml(\App\Models\Setting::get('about_title', 'Designer. Builder.<br>Systems thinker.'))" />
     </div>
 </section>
 
@@ -172,17 +172,4 @@
     </div>
 </section>
 
-@push('scripts')
-<script>
-document.addEventListener('DOMContentLoaded', () => {
-    if (window.Splitting) {
-        Splitting({ target: '[data-split]', by: 'chars' });
-        gsap.from('[data-split] .char', {
-            y: '110%', opacity: 0, duration: 0.9,
-            stagger: 0.02, ease: 'power4.out', delay: 0.2
-        });
-    }
-});
-</script>
-@endpush
 </x-app-layout>

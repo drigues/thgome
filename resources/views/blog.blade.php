@@ -2,7 +2,7 @@
 
 <section class="pt-40 pb-32">
     <div class="container mx-auto px-6">
-        <h1 class="page-title mb-16" data-split>Blog</h1>
+        <x-split-title class="page-title mb-16" :lines="['Blog']" />
 
         @if($posts->count())
         <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -45,17 +45,4 @@
     </div>
 </section>
 
-@push('scripts')
-<script>
-document.addEventListener('DOMContentLoaded', () => {
-    if (window.Splitting) {
-        Splitting({ target: '[data-split]', by: 'chars' });
-        gsap.from('[data-split] .char', {
-            y: '110%', opacity: 0, duration: 0.9,
-            stagger: 0.02, ease: 'power4.out', delay: 0.2
-        });
-    }
-});
-</script>
-@endpush
 </x-app-layout>

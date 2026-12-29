@@ -5,7 +5,7 @@
         <div class="grid lg:grid-cols-2 gap-20">
             {{-- Left: Info --}}
             <div>
-                <h1 class="font-heading font-extrabold leading-none mb-10 text-[clamp(1.75rem,9vw,80px)] lg:text-[clamp(2.25rem,4.8vw,80px)]" data-split>Let's build<br>something.</h1>
+                <x-split-title class="font-heading font-extrabold leading-none mb-10 text-[clamp(1.75rem,9vw,80px)] lg:text-[clamp(2.25rem,4.8vw,80px)]" :lines="['Let\'s build', 'something.']" />
 
                 <div class="flex items-center gap-3 mb-8" data-animate>
                     <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
@@ -43,34 +43,34 @@
                     <div>
                         <input type="text" x-model="form.name" :class="errors.name && '!border-red-500'" placeholder="Name *"
                                class="w-full bg-[var(--color-bg-card)] border border-[var(--color-border)] rounded-lg px-5 py-4 text-[var(--color-text)] placeholder-[var(--color-text-muted)] focus:outline-none focus:border-[var(--color-accent)] transition-colors">
-                        <p x-show="errors.name" x-text="errors.name" class="mt-2 text-sm text-red-600"></p>
+                        <p x-show="errors.name" x-cloak x-text="errors.name" class="mt-2 text-sm text-red-600"></p>
                     </div>
                     <div>
                         <input type="email" x-model="form.email" :class="errors.email && '!border-red-500'" placeholder="Email *"
                                class="w-full bg-[var(--color-bg-card)] border border-[var(--color-border)] rounded-lg px-5 py-4 text-[var(--color-text)] placeholder-[var(--color-text-muted)] focus:outline-none focus:border-[var(--color-accent)] transition-colors">
-                        <p x-show="errors.email" x-text="errors.email" class="mt-2 text-sm text-red-600"></p>
+                        <p x-show="errors.email" x-cloak x-text="errors.email" class="mt-2 text-sm text-red-600"></p>
                     </div>
                     <div>
                         <input type="text" x-model="form.subject" :class="errors.subject && '!border-red-500'" placeholder="Subject"
                                class="w-full bg-[var(--color-bg-card)] border border-[var(--color-border)] rounded-lg px-5 py-4 text-[var(--color-text)] placeholder-[var(--color-text-muted)] focus:outline-none focus:border-[var(--color-accent)] transition-colors">
-                        <p x-show="errors.subject" x-text="errors.subject" class="mt-2 text-sm text-red-600"></p>
+                        <p x-show="errors.subject" x-cloak x-text="errors.subject" class="mt-2 text-sm text-red-600"></p>
                     </div>
                     <div>
                         <textarea x-model="form.message" :class="errors.message && '!border-red-500'" placeholder="Message *" rows="5"
                                   class="w-full bg-[var(--color-bg-card)] border border-[var(--color-border)] rounded-lg px-5 py-4 text-[var(--color-text)] placeholder-[var(--color-text-muted)] focus:outline-none focus:border-[var(--color-accent)] transition-colors resize-none"></textarea>
-                        <p x-show="errors.message" x-text="errors.message" class="mt-2 text-sm text-red-600"></p>
+                        <p x-show="errors.message" x-cloak x-text="errors.message" class="mt-2 text-sm text-red-600"></p>
                     </div>
 
                     <button type="submit" :disabled="loading"
                             class="w-full bg-[var(--color-accent)] text-[var(--color-bg)] font-semibold py-4 rounded-lg hover:bg-[var(--color-accent-dark)] transition-colors disabled:opacity-50">
                         <span x-show="!loading">Send Message</span>
-                        <span x-show="loading">Sending...</span>
+                        <span x-show="loading" x-cloak>Sending...</span>
                     </button>
 
-                    <div x-show="success" x-transition role="status" class="p-4 bg-green-600/10 border border-green-600/40 rounded-lg text-[var(--color-text)] text-sm">
+                    <div x-show="success" x-cloak x-transition role="status" class="p-4 bg-green-600/10 border border-green-600/40 rounded-lg text-[var(--color-text)] text-sm">
                         <span class="text-green-600">✓</span> Message sent! I'll get back to you shortly.
                     </div>
-                    <div x-show="error" x-transition role="alert" class="p-4 bg-red-600/10 border border-red-600/40 rounded-lg text-[var(--color-text)] text-sm">
+                    <div x-show="error" x-cloak x-transition role="alert" class="p-4 bg-red-600/10 border border-red-600/40 rounded-lg text-[var(--color-text)] text-sm">
                         <span class="text-red-600">✕</span> <span x-text="error"></span>
                     </div>
                 </form>
@@ -124,15 +124,6 @@ function contactForm() {
         }
     };
 }
-document.addEventListener('DOMContentLoaded', () => {
-    if (window.Splitting) {
-        Splitting({ target: '[data-split]', by: 'chars' });
-        gsap.from('[data-split] .char', {
-            y: '110%', opacity: 0, duration: 0.9,
-            stagger: 0.02, ease: 'power4.out', delay: 0.2
-        });
-    }
-});
 </script>
 @endpush
 </x-app-layout>

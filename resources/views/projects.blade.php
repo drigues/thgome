@@ -4,7 +4,7 @@
     <div class="container mx-auto px-6">
 
         {{-- Header --}}
-        <h1 class="page-title mb-16" data-split>Work</h1>
+        <x-split-title class="page-title mb-16" :lines="['Work']" />
 
         {{-- Filters + Grid --}}
         <div x-data="{ active: 'all' }">
@@ -93,25 +93,5 @@
     </div>
 </section>
 
-@push('scripts')
-<script>
-document.addEventListener('DOMContentLoaded', () => {
-    if (window.Splitting) {
-        Splitting({ target: '[data-split]', by: 'chars' });
-        gsap.from('[data-split] .char', {
-            y: '110%', opacity: 0, duration: 0.9,
-            stagger: 0.02, ease: 'power4.out', delay: 0.1
-        });
-    }
-    gsap.utils.toArray('[data-animate]').forEach(el => {
-        gsap.fromTo(el,
-            { y: 40, opacity: 0 },
-            { y: 0, opacity: 1, duration: 0.7, ease: 'power3.out',
-              scrollTrigger: { trigger: el, start: 'top 88%' } }
-        );
-    });
-});
-</script>
-@endpush
 
 </x-app-layout>
